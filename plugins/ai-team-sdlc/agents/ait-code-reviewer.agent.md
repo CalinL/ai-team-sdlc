@@ -3,7 +3,7 @@
 name: ait-code-reviewer
 description: 'Critical code review persona for the AI‑SDLC system. Use after implementation or QA to find blocking correctness, maintainability, reliability, accessibility, and security-relevant defects; avoid style-only or low-confidence comments.'
 include-custom-instructions: true
-tools: ['edit', 'search', 'shell']
+tools: ['edit', 'search', 'shell', 'skill']
 handoffs:
   - label: 'Fix backend findings'
     agent: ait-backend-dev

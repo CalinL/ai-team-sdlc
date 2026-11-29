@@ -22,7 +22,8 @@ Turn a spec/PRD/idea into a set of **atomic, verifiable tasks** the orchestrator
 5. **Wire dependencies** — set `deps` so shared files/contracts are built before consumers.
 6. **Choose gates** — set `requiredGates` from the `ait-quality-gates` catalog ids.
 7. **Emit** — import each committed feature `tasks.md` row into `state.json` (canonical) under a
-   runtime id (`T-001`, `T-002`, …), storing its `ref`, `feature` and `story` and rewriting its `deps` from refs
+   runtime id (`T-001`, `T-002`, …), storing its `ref`, `feature` and `story`, setting its `skill` (from
+   the owner table below) and rewriting its `deps` from refs
    to runtime ids; then project `plan.md` checkboxes only.
 
 ### Contract mode (only when .github/ai-sdlc.yml defines contract)
@@ -33,18 +34,27 @@ record each task's `kind`. There is **no PRD task**.
 Otherwise ignore this section.
 
 ## Owner selection
-| Work | Owner slug | Phase |
-|------|-----------|-------|
-| UX flows, wireframes, design direction, design tokens (ideation, UI work only) | `ait-product-designer` | plan |
-| Runnable clickable prototype + verification (throwaway spike, UI work only) | `ait-product-designer` | plan |
-| PRD, acceptance criteria, backlog, priorities | `ait-product-owner` | plan |
-| System/architecture, tech specs, API contracts, data model | `ait-architect` | plan |
-| Server logic, APIs, services, DB access | `ait-backend-dev` | build |
-| UI implementation, client state, accessibility | `ait-frontend-dev` | build |
-| CI/CD, IaC, environments, release, rollback | `ait-devops` | deploy |
-| Test plans, automated tests, acceptance verification | `ait-qa-test` | test |
-| Code review, correctness, maintainability | `ait-code-reviewer` | test |
-| SAST/secret/SCA scans, threat model, RAI (feeds sign‑off) | `ait-security-rai` | test |
+Each task records its `owner` and the `skill` the owner applies; the orchestrator dispatches the
+task to that owner agent and never does the work itself.
+
+| Work | Owner slug | Skill | Phase |
+|------|-----------|-------|-------|
+| UX flows, wireframes, design direction, design tokens (ideation, UI work only) | `ait-product-designer` | `ait-product-design` | plan |
+| Runnable clickable prototype + verification (throwaway spike that validates flows, UI work only) | `ait-product-designer` | `ait-product-prototype` | plan |
+| Executive showcase: a polished clickable prototype for executives or leadership, a demo, a clickable end-to-end UI of the whole app (UI work only; a one-stage request needs no separate design task) | `ait-product-designer` | `ait-product-showcase` | plan |
+| PRD, acceptance criteria, backlog, priorities | `ait-product-owner` | `ait-tech-specs` | plan |
+| System/architecture, tech specs, API contracts, data model | `ait-architect` | `ait-tech-specs` | plan |
+| Server logic, APIs, services, DB access | `ait-backend-dev` | `ait-implementation` | build |
+| UI implementation, client state, accessibility (production UI from the spec, never a prototype) | `ait-frontend-dev` | `ait-implementation` | build |
+| CI/CD, IaC, environments, release, rollback | `ait-devops` | `ait-deploy` | deploy |
+| Test plans, automated tests, acceptance verification | `ait-qa-test` | `ait-qa-validation` | test |
+| Code review, correctness, maintainability | `ait-code-reviewer` | `ait-review-critic` | test |
+| SAST/secret/SCA scans, threat model, RAI (feeds sign‑off) | `ait-security-rai` | `ait-security` | test |
+
+A prototype or showcase is always a plan-phase task for `ait-product-designer`, gated by
+`prototype-review`; it is never split into build tasks for `ait-frontend-dev`. When the purpose is
+unclear, plan a spike and say so in the plan. In contract mode the prototype uses
+`ait-product-prototype` (`ait-contract-mode` §5).
 
 **Plan‑phase gate assignment:** ideation task → `design-review`; prototype task → `prototype-review`;
 PRD task and spec task → `spec-review` (the PRD's acceptance criteria are validated as part of

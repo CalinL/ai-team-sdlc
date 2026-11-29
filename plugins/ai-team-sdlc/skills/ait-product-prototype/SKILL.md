@@ -114,7 +114,9 @@ ideation (ait-product-design) → PROTOTYPING (this skill) → specs (ait-tech-s
    - `peer-review`: run **one** round with two fresh critic subagents (different model family where
      available) given the same design direction plus the prototype. Ask for *blocking · major ·
      minor*; if a critic returns an empty answer, ask it once to redo the review. Fix blocking and major issues and re-verify. Extra rounds only on request. If a critic
-     contradicts an explicit user instruction, follow the user and surface the disagreement.
+     contradicts an explicit user instruction, follow the user and surface the disagreement. As a
+     dispatched agent that can't start subagents, return the prototype `blocked` "awaiting peer
+     review"; the orchestrator runs the round and re-dispatches you with the findings.
 6. Capture evidence (screenshots, the flows that passed/failed) and note where the prototype
    diverges from — or refines — the original design direction.
 7. Convert what the prototype proved into **spec-ready notes**: confirmed flows, validated

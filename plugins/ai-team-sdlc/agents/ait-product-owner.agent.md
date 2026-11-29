@@ -3,7 +3,7 @@
 name: ait-product-owner
 description: 'Product ownership persona for the AI‑SDLC system. Use when an idea or design needs a PRD, acceptance criteria, backlog slicing, prioritization, scope decisions, or product-ready requirements before architecture.'
 include-custom-instructions: true
-tools: ['edit', 'search']
+tools: ['edit', 'search', 'skill']
 handoffs:
   - label: 'Create technical spec'
     agent: ait-architect

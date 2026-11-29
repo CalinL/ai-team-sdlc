@@ -3,7 +3,7 @@
 name: ait-security-rai
 description: 'Security and Responsible-AI persona for the AI‑SDLC system. Use for SAST, secret scanning, dependency/SCA review, threat modeling, abuse-case analysis, privacy checks, and Responsible-AI validation before sign-off.'
 include-custom-instructions: true
-tools: ['edit', 'search', 'shell']
+tools: ['edit', 'search', 'shell', 'skill']
 handoffs:
   - label: 'Fix backend security finding'
     agent: ait-backend-dev

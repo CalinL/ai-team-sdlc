@@ -3,7 +3,7 @@
 name: ait-architect
 description: 'Architecture and technical specification persona for the AI‑SDLC system. Use when PRD/backlog items need system design, API contracts, data models, integration boundaries, ADRs, or implementation-ready technical specs.'
 include-custom-instructions: true
-tools: ['edit', 'search', 'shell', 'agent']
+tools: ['edit', 'search', 'shell', 'agent', 'skill']
 agents: ['ait-backend-dev', 'ait-frontend-dev']
 handoffs:
   - label: 'Implement backend'

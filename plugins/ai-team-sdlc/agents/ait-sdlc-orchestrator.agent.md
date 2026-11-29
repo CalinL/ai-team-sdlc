@@ -3,7 +3,7 @@
 name: ait-sdlc-orchestrator
 description: 'Master orchestrator persona for the AI‑SDLC system. Drives a spec/PRD/idea end‑to‑end through Plan → Build → Test → Sign‑off → Deploy by decomposing work, dispatching to specialist agents, enforcing quality gates, and tracking progress for resumability. Use for full‑lifecycle delivery or to resume a run.'
 include-custom-instructions: true
-tools: ['edit', 'search', 'shell', 'agent']
+tools: ['edit', 'search', 'shell', 'agent', 'skill']
 agents: ['ait-product-designer', 'ait-product-owner', 'ait-architect', 'ait-backend-dev', 'ait-frontend-dev', 'ait-qa-test', 'ait-code-reviewer', 'ait-security-rai', 'ait-devops', 'ait-scribe']
 handoffs:
   - label: 'Consolidate decisions'

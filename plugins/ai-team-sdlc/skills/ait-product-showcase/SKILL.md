@@ -180,7 +180,10 @@ ideation (ait-product-design) → SHOWCASE PROTOTYPING (this skill) → specs (a
    approval (and never on the reproduce path). If a reviewer contradicts an explicit user
    instruction, follow the user and surface the disagreement. If the source may be confidential,
    confirm it may be shared with other models first (this includes any real data the user
-   supplied). If subagents cannot run at all, do a structured **self-review** with the same rubric,
+   supplied). When you run as a dispatched agent in an orchestrated run and can't start subagents,
+   don't self-review: return the built version `blocked` "awaiting peer review", with the brief
+   above; the orchestrator dispatches the two critics and re-dispatches you with their findings.
+   If subagents cannot run at all, do a structured **self-review** with the same rubric,
    record it, and ask the user either to accept it as a **recorded waiver** or to name human
    reviewers. The task stays `blocked` (reason in the Result `Decisions` line) until the user
    records the waiver or both human reviewers approve; that waiver or those approvals then stand in

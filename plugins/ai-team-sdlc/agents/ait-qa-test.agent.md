@@ -3,7 +3,7 @@
 name: ait-qa-test
 description: 'QA and validation persona for the AI‑SDLC system. Use for test plans, automated test coverage, acceptance verification, regression checks, bug reproduction, and evidence that implemented work satisfies acceptance criteria.'
 include-custom-instructions: true
-tools: ['edit', 'search', 'shell']
+tools: ['edit', 'search', 'shell', 'skill']
 handoffs:
   - label: 'Review validated change'
     agent: ait-code-reviewer

@@ -3,7 +3,7 @@
 name: ait-devops
 description: 'DevOps and release persona for the AI‑SDLC system. Use after mandatory sign-off for CI/CD, IaC, environments, configuration, deployment automation, release verification, rollback planning, and surfacing destructive operations.'
 include-custom-instructions: true
-tools: ['edit', 'search', 'shell']
+tools: ['edit', 'search', 'shell', 'skill']
 handoffs:
   - label: 'Review deployment risk'
     agent: ait-security-rai

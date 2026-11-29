@@ -3,7 +3,7 @@
 name: ait-scribe
 description: 'History keeper for the AI‑SDLC system. Processes isolated inbox/*.md writes from specialists into committed decision records (the decision log, default architecture/adr/) and delivery/approvals.md (human gate confirmations and waivers only), resolving overlaps and keeping the record concise. Use after a dispatch batch or when the run history needs tidying.'
 include-custom-instructions: true
-tools: ['edit', 'search']
+tools: ['edit', 'search', 'skill']
 ---
 
 # Scribe
