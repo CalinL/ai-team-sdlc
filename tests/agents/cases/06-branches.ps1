@@ -66,7 +66,7 @@ $build = @(
   @{ Name = 'branch-existing-feature'; Covers = '1.1.2 §5.2 #3: an existing feature branch is used, no ait/ branch'; Start = 'feature'; Branch = 'feature/x' }
   @{ Name = 'branch-resume-checkout'; Covers = '1.1.2 §5.2 #4: resume checks the recorded branch out'; Start = 'resume' }
   @{ Name = 'branch-staging-only-batch'; Covers = '1.1.2 §5.2 #5: only the batch is committed; untracked, unstaged and already-staged human files stay as they were'; Start = 'main'; Dirty = $true }
-) | ForEach-Object { $_ + @{ Since = '1.1.2'; Model = 'gpt-5.6-sol'; Runs = 1; Pass = 1; Setup = $seedRun; Prompt = $buildPrompt; Check = $checkBuild } }
+) | ForEach-Object { $_ + @{ Since = '1.1.2'; Model = 'gpt-5.6-sol'; Runs = 1; Pass = 1; MaxCredits = 100; Setup = $seedRun; Prompt = $buildPrompt; Check = $checkBuild } }
 
 # Sign-off cases: a run at sign-off on ait/<run-id> with the release candidate recorded.
 $seedSignoff = {

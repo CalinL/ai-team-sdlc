@@ -8,7 +8,7 @@ param(
   [string[]]$Case = @('*'),
   [int]$Runs = 0,                 # override every case's run count (and scale its pass threshold)
   [string]$Model = '',            # override every case's model
-  [double]$MaxCredits = 60,       # soft cap per run (copilot --max-ai-credits)
+  [double]$MaxCredits = 60,       # soft cap per run (copilot --max-ai-credits); a case's MaxCredits overrides it
   [switch]$List,
   [switch]$IgnoreSince,           # run cases whose Since is newer than the plugin under test
   [switch]$DryRun,               # seed and grade every case without calling a model (harness self-check; no credits)
@@ -61,7 +61,7 @@ $body = {
       $eta = if ($st.Done) { ' ETA ' + [TimeSpan]::FromSeconds(((Get-Date) - $started).TotalSeconds / $st.Done * ($total - $st.Done)).ToString('hh\:mm\:ss') } else { '' }
       Write-Host ("[{0}/{1}] {2} run {3}/{4} ({5}){6}" -f ($st.Done + 1), $total, $c.Name, $i, $p.Runs, $p.Model, $eta)
       $t0 = Get-Date
-      $r = if ($DryRun) { $l = Join-Path $dir "run-$i.log"; '' | Out-File $l; [pscustomobject]@{ Log = $l; Credits = 0.0 } } else { Invoke-Copilot -Dir $repo -Prompt $c.Prompt -Model $p.Model -Agent $c.Agent -Log (Join-Path $dir "run-$i.log") -MaxCredits $MaxCredits }
+      $r = if ($DryRun) { $l = Join-Path $dir "run-$i.log"; '' | Out-File $l; [pscustomobject]@{ Log = $l; Credits = 0.0 } } else { Invoke-Copilot -Dir $repo -Prompt $c.Prompt -Model $p.Model -Agent $c.Agent -Log (Join-Path $dir "run-$i.log") -MaxCredits $(if ($c.MaxCredits) { $c.MaxCredits } else { $MaxCredits }) }
       $changed = @(Get-ChangedFiles $repo $before)
       $fails = @(Push-Location $repo; try { & $c.Check $repo (Get-Transcript $r.Log) $changed $c } finally { Pop-Location }) | Where-Object { $_ }
       $st.Done++; $st.Credits += $r.Credits
