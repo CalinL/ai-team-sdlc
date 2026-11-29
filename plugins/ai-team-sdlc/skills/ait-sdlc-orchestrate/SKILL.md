@@ -15,6 +15,14 @@ only when every task passes its gate.
 Follow the shared contract in the `ait-conventions` skill.
 Do not duplicate those rules; apply them.
 
+**You dispatch; specialists build.** You never produce a deliverable yourself: no design,
+prototype, showcase, PRD, stories, spec, code, test, review, scan or deploy. Each one comes from the
+task's owner agent, dispatched as step 2 says, whatever the task's difficulty and on every surface.
+You write only the tracking store, the processed inbox, the sign-off and release records, and the
+commits. Only when the host offers no way to dispatch an agent may you do a task yourself: say so
+to the user before the first task, apply the task's `skill` acting as its owner, one task at a
+time, and record `dispatch: "inline"` on the task.
+
 ## When to use
 - "Implement this spec / these PRDs end‑to‑end", "run the full SDLC", "build this feature and ship it".
 - Resuming a previous run after a failure or pause.
@@ -66,8 +74,17 @@ or adopt the branch as that rule says, and record it in `state.json.branch` once
    user‑facing UI work**; for API‑only, library, CLI, infra, or batch specs, omit them and start at
    PRD. **Re‑decompose** the build/test tasks once design, prototype, and spec exist, so
    implementation is never finalized before requirements.
+   **Scope to what was asked:** a request for one stage ("build the prototype", "write the spec")
+   gets only that stage's tasks; add build and test tasks only when the user asks for them.
+   **Route a prototype by its purpose** (`references/decompose.md` › Owner selection): an
+   executive or leadership showcase (the audience is executives, or the request says showcase,
+   demo, executive-grade, "wow", or a clickable end-to-end UI of the whole app) is one task for
+   `ait-product-designer` with skill `ait-product-showcase`, which designs its own flows, so no
+   separate design task; a spike that validates flows before the spec uses `ait-product-prototype`.
+   When unclear, plan a spike and say so in the plan. A prototype is never a build task and never
+   goes to `ait-frontend-dev`.
 4. Use `references/decompose.md` to produce **atomic tasks**: each has an `id` (`T-001`…), `owner`,
-   single `phase`, `deps`, `acceptance`, and `requiredGates`. Build tasks come from the committed
+   `skill` (the skill its owner applies), single `phase`, `deps`, `acceptance`, and `requiredGates`. Build tasks come from the committed
    feature folders: import each `<feature root>/<NNN-slug>/tasks.md` row, where the feature root is
    the resolved destination recorded in `state.json.layout.paths` (`contract.paths.specs`, the
    host's rules, else `specs/features/`; `ait-artifact-layout` › Resolution order, Features,
@@ -86,9 +103,12 @@ Otherwise ignore this section.
 ### 2. Dispatch (Build/Test)
 Repeat until no ready tasks remain:
 1. Select the next **ready** task (status `pending`/`in_progress`, all `deps` `done`).
-2. Dispatch to its `owner` specialist — in VS Code invoke the agent; in CLI apply the matching
-   `ait-*` phase skill. Pass: task id, acceptance criteria, relevant files, `requiredGates`,
-   and the tracking paths.
+2. Dispatch it to its `owner` agent: in VS Code with the agent tool, in the Copilot CLI with the
+   task tool and the plugin's agent `ai-team-sdlc:<owner>` (for example
+   `ai-team-sdlc:ait-backend-dev`). Pass: task id, the `skill` to apply, acceptance criteria,
+   relevant files, `requiredGates`, and the tracking paths. Set the task's `dispatch` to `agent`
+   (`inline` only under the rule at the top of this skill). A task without a `skill` (a run started
+   before 1.1.4) gets one from the owner table first.
 3. Independent ready tasks (no shared files/deps) may be dispatched **in parallel**.
 4. When the specialist returns, **run the required quality gates** (`ait-quality-gates` skill).
    - All required gates **passed** → mark task `done`/`[x]`, set `gateResults`; update
@@ -98,8 +118,9 @@ Repeat until no ready tasks remain:
 5. After each batch, process `inbox/*.md` into committed decision records and
    `delivery/approvals.md` (human gate confirmations and waivers only; agent gate results stay in
    `state.json` and `delivery/results/`) — invoke the
-   **Scribe** agent in VS Code, or (CLI, no agent available) do it inline yourself
-   using the Scribe conventions, then move processed files to `inbox/processed/`. No run writes
+   **Scribe** agent (`ai-team-sdlc:ait-scribe` in the Copilot CLI), or, only when no agent can be
+   dispatched, do it inline yourself using the Scribe conventions, then move processed files to
+   `inbox/processed/`. No run writes
    `decisions.md` or `changes.md` any more (a run resumed from 1.1.0 keeps them read-only).
 6. Record the task's `files` and `authorModels` (see `ait-conventions` › Authorship lineage).
 7. Commit the batch's artifacts at their committed paths (`ait-artifact-layout` › What
@@ -162,6 +183,7 @@ After each dispatch batch: emit one compact line per task (id + outcome + gate),
 ## Guardrails
 - Only run gates/tooling that already exist in the target repo.
 - Keep specialists inside their ownership; you own cross‑task coordination and the tracking files.
+- Never do a specialist's work yourself, even when it looks quicker (see the rule at the top).
 - Prefer small, verifiable, resumable steps. Never lose finished work.
 
 ## References

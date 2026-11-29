@@ -18,6 +18,8 @@
       "id": "T-001",
       "title": "{{TITLE}}",
       "owner": "{{OWNER}}",
+      "skill": "{{SKILL}}",
+      "dispatch": null,
       "phase": "plan",
       "deps": [],
       "files": [],
