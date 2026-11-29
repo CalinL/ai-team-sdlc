@@ -14,7 +14,8 @@ is a short pointer to this skill; `docs/ai-sdlc-design.md` holds the design rati
 
 ## Roles & ownership
 - **Orchestrator** (`ait-sdlc-orchestrate`): decomposes specs → tasks, dispatches to specialists,
-  enforces gates, owns `plan.md` / `state.json`, reports `DONE`.
+  enforces gates, owns `plan.md` / `state.json`, reports `DONE`. It never produces a deliverable
+  itself: every task goes to its owner agent, whatever its difficulty.
 - **Scribe**: processes `inbox/*.md` into committed decision records and `delivery/approvals.md`; keeps history tidy.
 - **Specialists**: do the work for their phase, run their gate, write **one** `inbox/` file,
   return the result summary. They never edit orchestrator‑owned files directly.
@@ -42,6 +43,9 @@ idea → design/ideation (ait-product-designer) → prototype (ait-product-desig
   `spec-review` (PRD **and** spec — the PRD's acceptance criteria are validated as part of
   `spec-review`; there is no separate PRD gate). Prototyping is a **throwaway spike** to validate
   UX; production UI is built in `build` by `ait-frontend-dev`, never shipped from the prototype.
+  The prototype task applies `ait-product-prototype` for a spike that validates flows, or
+  `ait-product-showcase` for an executive or leadership showcase; either way it belongs to
+  `ait-product-designer`, never to `ait-frontend-dev`.
 - Each task carries exactly one phase; `ait-security-rai` findings feed the `signoff` gate but its
   task's phase is `test`.
 
@@ -77,6 +81,9 @@ When `plan.md` disagrees with `state.json`, `state.json` wins.
 `| id | title | owner | phase | deps | acceptance | requiredGates | gateResults | status |`
 - `id` grammar: `T-001`, `T-002`, … (zero‑padded).
 - `owner` = specialist agent slug (e.g. `ait-backend-dev`).
+- `skill` = the skill the owner applies (e.g. `ait-product-showcase`; the owner table in
+  `ait-sdlc-orchestrate` › `references/decompose.md`); `dispatch` = `agent | inline`, set when the
+  task runs (`inline` only where no agent can be dispatched). Both added in 1.1.4.
 - `phase` ∈ `plan | build | test | signoff | deploy` (exactly one per task).
 - `deps` = comma‑separated task ids, or `-`.
 - `status` ∈ `pending | in_progress | blocked | done`.
@@ -133,6 +140,8 @@ Resume an existing run **only** when its `run-id` is supplied; otherwise start a
 - Standalone single‑phase commands on **Simple/Medium** tasks may use minimal tracking.
 - **Hard/Challenging** tasks (cross‑cutting, many files, high ambiguity): create full tracking
   artifacts and dispatch subagents; parallelize independent tasks.
+- Difficulty sets how much tracking a run keeps, never who does the work: in an orchestrated run
+  every task, Simple ones included, is dispatched to its owner agent.
 
 ## Human‑in‑the‑loop
 - **Sign‑off** before Deploy is mandatory: Product Owner + Security Team + Tech Lead approve or
@@ -149,6 +158,8 @@ Resume an existing run **only** when its `run-id` is supplied; otherwise start a
 
 ## Portability & safety
 - Skills are the portable source of truth (VS Code + CLI). Agents/prompts are VS Code wrappers.
+  The agents also run in the Copilot CLI, as `ai-team-sdlc:<agent>` through its task tool, so the
+  orchestrator dispatches them on every surface.
 - Do not hardcode secrets. Prefer small, verifiable, resumable steps.
 - Keep skills ≤ ~500 lines; move detail to `references/`.
 

@@ -144,6 +144,8 @@ process it. This avoids write conflicts when agents run in parallel.
 `| id | title | owner | phase | deps | acceptance | requiredGates | gateResults | status |`
 - `id` grammar: `T-001`, `T-002`, … (zero‑padded).
 - `phase` ∈ `plan | build | test | signoff | deploy` (exactly one per task).
+- `skill`: the skill the owner applies; `dispatch`: `agent | inline`, set when the task runs (1.1.4).
+  The Orchestrator dispatches every task to its owner agent and never produces a deliverable itself.
 
 ### 4. Handoff / result contract (what every specialist returns)
 Every specialist finishes by writing **one** inbox file named
