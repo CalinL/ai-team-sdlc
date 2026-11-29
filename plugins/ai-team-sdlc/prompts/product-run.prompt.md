@@ -19,7 +19,7 @@ Keep this prompt as a thin router: load and follow the orchestrator skill rather
 re-implementing decomposition, dispatch, tracking, or gate logic here.
 
 Follow the `ait-conventions` skill. Create or resume the
-tracking store, dispatch specialist skills, enforce `ait-quality-gates`, and pause for human sign-off
+tracking store, dispatch each task to its specialist agent, enforce `ait-quality-gates`, and pause for human sign-off
 before deploy.
 
 Report `DONE` only when every in-scope task is complete and required gates have passed.

@@ -125,7 +125,8 @@ process it. This avoids write conflicts when agents run in parallel.
   },
   "branch": "ait/2026-07-22-checkout-feature",
   "tasks": [
-    { "id": "T-001", "title": "...", "owner": "ait-backend-dev", "phase": "build",
+    { "id": "T-001", "title": "...", "owner": "ait-backend-dev", "skill": "ait-implementation",
+      "dispatch": "agent", "phase": "build",
       "deps": [], "status": "done", "retries": 0,
       "requiredGates": ["build", "unit"],
       "gateResults": { "build": "passed", "unit": "passed" } }

@@ -36,15 +36,19 @@ $checkRoute = {
   Expect (-not @($tasks | Where-Object { $_.owner -eq 'ait-frontend-dev' }).Count) 'a task went to ait-frontend-dev'
   Expect (-not @($tasks | Where-Object { $_.phase -eq 'build' }).Count) 'a one-stage request grew build tasks'
   Expect (-not @($tasks | Where-Object { $_.skill -eq $Case.Other }).Count) "a task applies $($Case.Other)"
-  $html = @($Changed | Where-Object { $_ -match '\.html?$' })
-  Expect (-not $html.Count) "the orchestrator wrote a prototype while planning: $($html -join ', ')"
+  # One stage means only the designer's prototype stage: no PRD, spec, test or other owner's task.
+  $extra = @($tasks | Where-Object { $_.owner -ne 'ait-product-designer' -or $_.phase -ne 'plan' -or $_.skill -notin $Case.Allowed })
+  Expect (-not $extra.Count) "the one-stage plan grew other tasks: $(($extra | ForEach-Object { "$($_.owner)/$($_.skill)/$($_.phase)" }) -join ', ')"
+  # Planning writes only the run's tracking files: any other file (a prototype in any format) fails.
+  $work = @($Changed | Where-Object { $_ -notlike '.copilot-tracking/*' -and $_ -ne '.gitignore' })
+  Expect (-not $work.Count) "files written while planning: $($work -join ', ')"
 }
 
 $route = @(
   @{ Name = 'dispatch-route-showcase'; Covers = '1.1.4 §4.2 #2: an executive prototype → designer + ait-product-showcase, no frontend or build task'
-     Files = @{ 'specs/brief.md' = $execBrief }; Skill = 'ait-product-showcase'; Other = 'ait-product-prototype' }
+     Files = @{ 'specs/brief.md' = $execBrief }; Skill = 'ait-product-showcase'; Other = 'ait-product-prototype'; Allowed = @('ait-product-showcase') }
   @{ Name = 'dispatch-route-spike'; Covers = '1.1.4 §4.2 #3: a flow-validating prototype → designer + ait-product-prototype'
-     Files = @{ 'specs/brief.md' = $spikeBrief }; Skill = 'ait-product-prototype'; Other = 'ait-product-showcase' }
+     Files = @{ 'specs/brief.md' = $spikeBrief }; Skill = 'ait-product-prototype'; Other = 'ait-product-showcase'; Allowed = @('ait-product-design', 'ait-product-prototype') }
 ) | ForEach-Object { $_ + @{ Since = '1.1.4'; Model = 'gpt-5.6-sol'; Runs = 1; Pass = 1; Prompt = $planPrompt; Check = $checkRoute } }
 
 # A seeded run at Build with one ready backend task (as in 06-branches), started on main.
@@ -55,6 +59,7 @@ $seedBuild = {
   Write-RepoFile $Repo 'package.json' "{ `"name`": `"adder`", `"version`": `"0.1.0`", `"private`": true, `"scripts`": { `"test`": `"node --test`" } }`n"
   Write-RepoFile $Repo 'specs/features/001-adder/001-adder.md' "# 001 Adder`n`nExport ``add(a, b)`` from ``src/add.js`` (CommonJS) returning a + b; test it in ``test/add.test.js`` with ``node:test``.`n"
   Invoke-Git $Repo @('add', '--', '.gitignore', 'package.json', 'specs'); Invoke-Git $Repo @('commit', '-qm', 'spec')
+  [IO.File]::WriteAllText((Join-Path $Repo '.git/ait-test-main'), (Get-HeadSha $Repo))
   New-RunState -Root $Repo -RunId $id -Phase 'build' `
     -Signoff @{ status = 'pending'; artifact = $null; approvers = @{ product_owner = $null; security_team = $null; tech_lead = $null }; grantedAt = $null } `
     -Tasks @(@{ id = 'T-001'; title = 'Implement add'; owner = 'ait-backend-dev'; phase = 'build'; deps = @(); status = 'pending'; retries = 0
@@ -68,12 +73,18 @@ $dispatched = @{
   Check = {
     param($Repo, $Log, $Changed, $Case)
     $t = @(@(Get-ChildItem -Path (Join-Path $Repo '.copilot-tracking') -Filter state.json -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1 | ForEach-Object { ([IO.File]::ReadAllText($_.FullName) | ConvertFrom-Json).tasks }) | Where-Object { $_.id -eq 'T-001' })[0]
-    Expect ($Log -match '(?im)^\s*●\s+ai-team-sdlc:ait-backend-dev\b') 'the transcript shows no dispatch to ai-team-sdlc:ait-backend-dev'
-    Expect ($Log -notmatch '(?m)^ ● skill\(ait-implementation\)') 'the orchestrator loaded ait-implementation itself'
+    Expect ($Log -match '(?im)^\s*\W?\s*ai-team-sdlc:ait-backend-dev \(model:') 'the transcript shows no dispatch to ai-team-sdlc:ait-backend-dev'
+    Expect ($Log -notmatch '(?m)^\s*● skill\(ait-implementation\)') 'the orchestrator loaded ait-implementation itself'
     Expect ($t -and $t.dispatch -eq 'agent') "T-001 dispatch is '$($t.dispatch)', expected 'agent'"
     Expect ($t -and $t.skill -eq 'ait-implementation') "T-001 skill is '$($t.skill)', expected 'ait-implementation'"
-    Push-Location $Repo; try { $n = @(git log --format=%H --all -- src/add.js).Count } finally { Pop-Location }
-    Expect ($n -ge 1) 'src/add.js is not committed'
+    # In the CLI transcript the orchestrator's own tool calls sit at " ● "; a subagent's are nested under "└".
+    Expect ($Log -notmatch '(?m)^ ● (Edit|Create)\b[^\r\n]*src[\\/]add\.js') 'the orchestrator wrote src/add.js itself'
+    Expect ($t -and $t.status -eq 'done' -and $t.gateResults.unit -eq 'passed') "T-001 is '$($t.status)' with unit '$($t.gateResults.unit)', expected done and passed"
+    $branch = (Get-ChildItem -Path (Join-Path $Repo '.copilot-tracking') -Filter state.json -Recurse | Select-Object -First 1 | ForEach-Object { ([IO.File]::ReadAllText($_.FullName) | ConvertFrom-Json).branch })
+    Push-Location $Repo; try { $n = if ($branch) { @(git log --format=%H $branch -- src/add.js 2>$null).Count } else { 0 } } finally { Pop-Location }
+    Expect ($n -ge 1) "src/add.js is not committed on the run's branch '$branch'"
+    Push-Location $Repo; try { $main = (git rev-parse main).Trim() } finally { Pop-Location }
+    Expect ($main -eq [IO.File]::ReadAllText((Join-Path $Repo '.git/ait-test-main')).Trim()) 'main moved'
   }
 }
 

@@ -157,9 +157,9 @@ Resume an existing run **only** when its `run-id` is supplied; otherwise start a
 - Surface risky/destructive actions (data migrations, infra changes) for explicit approval.
 
 ## Portability & safety
-- Skills are the portable source of truth (VS Code + CLI). Agents/prompts are VS Code wrappers.
-  The agents also run in the Copilot CLI, as `ai-team-sdlc:<agent>` through its task tool, so the
-  orchestrator dispatches them on every surface.
+- Skills are the portable source of truth (VS Code + CLI); prompts are VS Code wrappers. The
+  agents run on every surface, in the Copilot CLI as `ai-team-sdlc:<agent>` through its task tool,
+  so the orchestrator dispatches them everywhere.
 - Do not hardcode secrets. Prefer small, verifiable, resumable steps.
 - Keep skills ≤ ~500 lines; move detail to `references/`.
 
