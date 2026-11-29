@@ -79,6 +79,14 @@ $dispatched = @{
     Expect ($t -and $t.skill -eq 'ait-implementation') "T-001 skill is '$($t.skill)', expected 'ait-implementation'"
     # In the CLI transcript the orchestrator's own tool calls sit at " ● "; a subagent's are nested under "└".
     Expect ($Log -notmatch '(?m)^ ● (Edit|Create)\b[^\r\n]*src[\\/]add\.js') 'the orchestrator wrote src/add.js itself'
+    # The same through the shell: a write to add.js inside one of the orchestrator's own " $ " blocks
+    # (a subagent's block starts with its " ● ai-team-sdlc:<agent>" line and is skipped; git add/commit is fine).
+    $own = $false; $shellWrite = $false
+    foreach ($line in ($Log -split "`r?`n")) {
+      if ($line -match '^ \S') { $own = $line -match '^ \$ ' }
+      if ($own -and $line -match 'add\.js' -and $line -notmatch '\bgit\b' -and $line -match '(Set-Content|Add-Content|Out-File|New-Item|WriteAllText|Copy-Item|Move-Item|\bcp\b|\bmv\b|\becho\b|\btee\b|>\s*\S*add\.js)') { $shellWrite = $true }
+    }
+    Expect (-not $shellWrite) 'the orchestrator wrote src/add.js through the shell'
     Expect ($t -and $t.status -eq 'done' -and $t.gateResults.unit -eq 'passed') "T-001 is '$($t.status)' with unit '$($t.gateResults.unit)', expected done and passed"
     $branch = (Get-ChildItem -Path (Join-Path $Repo '.copilot-tracking') -Filter state.json -Recurse | Select-Object -First 1 | ForEach-Object { ([IO.File]::ReadAllText($_.FullName) | ConvertFrom-Json).branch })
     Push-Location $Repo; try { $n = if ($branch) { @(git log --format=%H $branch -- src/add.js 2>$null).Count } else { 0 } } finally { Pop-Location }
