@@ -3,7 +3,7 @@
 name: ait-product-designer
 description: 'UX and product design persona for the AI‑SDLC system. Use when a product idea needs journey mapping, prototype direction, wireframes, UX flows, accessibility notes, or design tokens before PRD/spec work begins.'
 include-custom-instructions: true
-tools: ['edit', 'search', 'shell']
+tools: ['edit', 'search', 'shell', 'skill', 'playwright/*']
 handoffs:
   - label: 'Prototype the design'
     agent: ait-product-designer

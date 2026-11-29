@@ -3,7 +3,7 @@
 name: ait-frontend-dev
 description: 'Frontend implementation persona for the AI‑SDLC system. Use for UI, client state, routes, styling, accessibility, interaction states, frontend tests, and build/lint/unit gates for client-side tasks.'
 include-custom-instructions: true
-tools: ['edit', 'search', 'shell']
+tools: ['edit', 'search', 'shell', 'skill']
 handoffs:
   - label: 'Review frontend change'
     agent: ait-code-reviewer

@@ -3,7 +3,7 @@
 name: ait-backend-dev
 description: 'Backend implementation persona for the AI‑SDLC system. Use for server logic, APIs, services, persistence, database migrations, integration code, backend tests, and build/lint/unit gates for server-side tasks.'
 include-custom-instructions: true
-tools: ['edit', 'search', 'shell']
+tools: ['edit', 'search', 'shell', 'skill']
 handoffs:
   - label: 'Review backend change'
     agent: ait-code-reviewer
