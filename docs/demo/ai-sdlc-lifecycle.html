@@ -83,6 +83,7 @@
   }
   .hero p.lead { margin-top: 22px; max-width: 54ch; font-size: 18.5px; color: #c7d0ea; }
   .hero-cta { margin-top: 30px; display: flex; gap: 14px; flex-wrap: wrap; }
+  .hero-cta + .hero-cta { margin-top: 14px; }
   .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; }
   .hero-visual { position: relative; }
   .hero-visual::before {
@@ -331,7 +332,10 @@
         <div class="hero-cta">
           <button class="btn primary" id="tourBtn">&#9654; Play the guided tour</button>
           <a class="btn ghost" href="#pipeline">Explore the lifecycle</a>
-          <a class="btn ghost" href="../accelerator/index.html">Try the Accelerator &#8599;</a>
+        </div>
+        <div class="hero-cta">
+          <a class="btn ghost" href="../accelerator/index.html" target="_blank" rel="noopener noreferrer" aria-label="Try the Accelerator (opens in a new tab)">Try the Accelerator &#8599;</a>
+          <a class="btn ghost" href="../slides/imagine-if-to-ship-it.html" target="_blank" rel="noopener noreferrer" aria-label="View the Imagine If to Ship It slides (opens in a new tab)">Imagine If to Ship It slides &#8599;</a>
         </div>
       </div>
       <aside class="hero-visual" aria-hidden="true">
