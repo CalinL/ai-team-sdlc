@@ -1228,7 +1228,7 @@ h1 .ship{background:linear-gradient(92deg,var(--purple2) 0%,var(--blue) 45%,var(
 </nav>
 </main>
 <section class="notes-panel" id="notesPanel" aria-live="polite"><h4 id="notesTitle">Notes</h4><div id="notesBody"></div></section>
-<div class="toast" id="toast"><kbd>←</kbd> <kbd>→</kbd> navigate · <kbd>T</kbd> build clock · <kbd>N</kbd> notes · <kbd>F</kbd> full screen</div>
+<div class="toast" id="toast"><kbd>←</kbd> <kbd>→</kbd> navigate · <kbd>T</kbd> build clock · <kbd>N</kbd> notes window · <kbd>F</kbd> full screen</div>
 <script>
 (function(){
   'use strict';
@@ -1249,8 +1249,59 @@ h1 .ship{background:linear-gradient(92deg,var(--purple2) 0%,var(--blue) 45%,var(
     counter.textContent=(idx+1)+' / '+n;
     nt.textContent='Slide '+(idx+1)+' · '+(slides[idx].getAttribute('data-title')||'');
     var a=slides[idx].querySelector('.notes');nb.innerHTML=a?a.innerHTML:'';
+    syncNotes();
     store('slide',String(idx));
     if(location.hash!=='#'+(idx+1))history.replaceState(null,'','#'+(idx+1));
+  }
+  // Speaker notes open in a separate window, so they stay off the shared screen
+  var nw=null,talk0=0;
+  function openNotes(){
+    if(nw&&!nw.closed){nw.focus();return;}
+    nw=window.open('','ifsiNotes','width=980,height=680');
+    // popup blocked: fall back to the in-page panel
+    if(!nw){document.body.classList.toggle('show-notes');return;}
+    var d=nw.document;
+    d.open();d.write('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Speaker notes · From “Imagine If” to “Ship It”</title><style>'+
+      'body{margin:0;padding:26px 34px;background:#0a0d12;color:#f0f6fc;font-family:"Mona Sans","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}'+
+      '#h{display:flex;justify-content:space-between;align-items:center;gap:16px;font-family:ui-monospace,"Cascadia Code",Consolas,monospace;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#d2a8ff}'+
+      '#clk{display:flex;gap:18px;align-items:center}#clk span{color:#8b949e}#clk b{font-size:22px;letter-spacing:0;color:#f0f6fc;font-variant-numeric:tabular-nums}'+
+      '#talk{cursor:pointer}#bc.warm b{color:#f2cc60}#bc.over b{color:#ff7b72}#bc.off{opacity:.45}'+
+      '#t{font-size:32px;font-weight:800;letter-spacing:-.02em;margin-top:14px}'+
+      '#n{font-size:23px;line-height:1.55;margin-top:16px;color:#e6edf3}#n ul{padding-left:24px}#n li{margin-bottom:10px}#n b{color:#f2cc60}'+
+      '#nx{margin-top:22px;padding-top:14px;border-top:1px solid #30363d;color:#8b949e;font-size:17px}'+
+      '#ctl{margin-top:20px;display:flex;gap:10px}button{font:inherit;font-size:16px;font-weight:700;color:#f0f6fc;background:#161b22;border:1px solid #30363d;border-radius:10px;padding:10px 18px;cursor:pointer}button:hover{border-color:#8b949e}button.pri{background:#238636;border-color:#2ea043}'+
+      '</style></head><body><div id="h"><span id="pos"></span><span id="clk"><span id="talk" title="Click to reset">Talk <b id="tk">0:00</b></span><span id="bc" class="off">Build <b id="bcd">00:00</b></span></span></div>'+
+      '<div id="t"></div><div id="n"></div><div id="nx"></div>'+
+      '<div id="ctl"><button id="pv">‹ Prev</button><button id="nb" class="pri">Next ›</button><button id="bt">Build clock (T)</button></div></body></html>');
+    d.close();
+    talk0=Date.now();
+    d.getElementById('pv').onclick=function(){go(idx-1);};
+    d.getElementById('nb').onclick=function(){go(idx+1);};
+    d.getElementById('bt').onclick=function(){toggleTimer();};
+    d.getElementById('talk').onclick=function(){talk0=Date.now();notesClock();};
+    nw.addEventListener('keydown',function(e){var k=e.key;
+      if(k==='ArrowRight'||k==='PageDown'||k===' '){e.preventDefault();go(idx+1);}
+      else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();go(idx-1);}
+      else if(k==='Home'){go(0);}else if(k==='End'){go(n-1);}
+      else if(k==='t'||k==='T'){toggleTimer();}});
+    syncNotes();
+  }
+  function stitle(s){return s?(s.getAttribute('data-title')||''):'';}
+  function syncNotes(){
+    if(!nw||nw.closed)return;
+    var d=nw.document,s=slides[idx],nx=slides[idx+1],a=s.querySelector('.notes');
+    d.getElementById('pos').textContent='Slide '+(idx+1)+' / '+n;
+    d.getElementById('t').textContent=stitle(s);
+    d.getElementById('n').innerHTML=a?a.innerHTML:'<p>No notes for this slide.</p>';
+    d.getElementById('nx').textContent=nx?'Next: '+stitle(nx):'End of deck';
+    notesClock();
+  }
+  function notesClock(){
+    if(!nw||nw.closed)return;
+    var d=nw.document,s=Math.floor((Date.now()-talk0)/1000),bc=d.getElementById('bc');
+    d.getElementById('tk').textContent=Math.floor(s/60)+':'+('0'+s%60).slice(-2);
+    d.getElementById('bcd').textContent=digits.textContent;
+    bc.className=!t0?'off':(document.body.classList.contains('t-over')?'over':(document.body.classList.contains('t-warm')?'warm':''));
   }
   document.getElementById('prev').addEventListener('click',function(){go(idx-1);});
   document.getElementById('next').addEventListener('click',function(){go(idx+1);});
@@ -1260,7 +1311,7 @@ h1 .ship{background:linear-gradient(92deg,var(--purple2) 0%,var(--blue) 45%,var(
     if(k==='ArrowRight'||k==='PageDown'||k===' '){e.preventDefault();go(idx+1);}
     else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();go(idx-1);}
     else if(k==='Home'){go(0);} else if(k==='End'){go(n-1);}
-    else if(k==='n'||k==='N'){document.body.classList.toggle('show-notes');}
+    else if(k==='n'||k==='N'||k==='p'||k==='P'){openNotes();}
     else if(k==='t'||k==='T'){toggleTimer();}
     else if(k==='f'||k==='F'){if(document.fullscreenElement)document.exitFullscreen();else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen();}
   });
@@ -1305,6 +1356,7 @@ h1 .ship{background:linear-gradient(92deg,var(--purple2) 0%,var(--blue) 45%,var(
     document.body.classList.toggle('t-over',!!t0&&s>=TARGET);
     built.textContent=t0?f:'~20 min';
     sb.textContent=!t0?'Start':(t1?'Stopped':'Stop');
+    notesClock();
   }
   // Start, then Stop to freeze the real build time shown on the reveal slide
   function toggleTimer(){if(!t0){t0=Date.now();t1=null;store('t0',String(t0));store('t1',null);}else if(!t1){t1=Date.now();store('t1',String(t1));}tick();}

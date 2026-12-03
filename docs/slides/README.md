@@ -40,7 +40,7 @@ A short, demo-first talk about turning a business idea into a clickable prototyp
 | `←` `→` · `PageUp` `PageDown` · swipe | Previous / next slide |
 | `Home` / `End` | First / last slide |
 | `T` | Start the 20-minute build clock (also the **Start** button on slide 5) |
-| `N` | Show or hide speaker notes. Don't show them while screen sharing. |
+| `N` or `P` | Open the speaker notes in a separate window: notes, next slide, a talk timer and the build clock. Put it on your own screen and share only the slides. Arrow keys and `T` work from either window. If the browser blocks pop-ups, the notes show at the bottom of the slides instead. |
 | `F` | Full screen |
 | `#5` at the end of the URL | Jump straight to a slide |
 
