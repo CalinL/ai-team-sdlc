@@ -17,7 +17,7 @@ A short, demo-first talk about turning a business idea into a clickable prototyp
 
 ## The deck
 
-**[`Imagine_If_to_Ship_It_Slides-v2.html`](Imagine_If_to_Ship_It_Slides-v2.html)**: eleven 16:9 slides, with both posters built in, a live-build prompt and clock, an animated demo slide, an animated two-loop recap and speaker notes. Open it in any browser: one file, no install, works offline.
+**[`imagine-if-to-ship-it.html`](imagine-if-to-ship-it.html)**: eleven 16:9 slides, with both posters built in, a live-build prompt and clock, an animated demo slide, an animated two-loop recap and speaker notes. Open it in any browser: one file, no install, works offline.
 
 | # | Slide | Purpose |
 |---|---|---|
