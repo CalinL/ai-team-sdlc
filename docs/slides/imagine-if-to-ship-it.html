@@ -25,7 +25,7 @@ html,body{height:100%;background:var(--bg2);color:var(--text);font-family:var(--
 .slide{position:absolute;inset:0;padding:70px 96px 110px;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .45s ease,transform .45s ease,visibility 0s linear .45s}
 .slide.active{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease,transform .45s ease,visibility 0s}
 .slide.poster{padding:0}
-.slide.poster iframe{position:absolute;inset:0;width:1600px;height:900px;border:0;display:block;background:var(--bg)}
+.slide.poster iframe{position:absolute;inset:0;width:1600px;height:900px;border:0;display:block;background:var(--bg);pointer-events:none}
 .notes{display:none}
 
 .kicker{display:inline-flex;align-items:center;gap:12px;font-family:var(--mono);font-size:16px;letter-spacing:.18em;text-transform:uppercase;color:var(--purple2);margin-bottom:22px}
@@ -127,7 +127,7 @@ h3{font-size:28px;font-weight:700;letter-spacing:-.02em}
 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--purple),var(--blue),var(--green));transition:width .5s linear}
 .target{font-size:18px;color:var(--muted)}
 .target b{color:var(--text)}
-body.t-warm .digits{color:var(--gold)} body.t-over .digits{color:var(--green2)}
+body.t-warm .digits{color:var(--gold)} body.t-over .digits{color:var(--red)}
 .outs{list-style:none;margin-top:10px;display:flex;flex-direction:column;gap:10px;font-size:17px;color:var(--muted)}
 .outs li{display:flex;gap:10px}
 .outs li::before{content:"";flex:none;width:8px;height:8px;margin-top:8px;border-radius:2px;background:var(--purple)}
@@ -210,7 +210,7 @@ body.t-warm .digits{color:var(--gold)} body.t-over .digits{color:var(--green2)}
 .rarr{display:flex;align-items:center;justify-content:center}
 
 /* 9 your turn */
-.turn{display:grid;grid-template-columns:1.25fr 1.05fr .9fr;gap:22px}
+.turn{display:grid;grid-template-columns:1.4fr 1fr .85fr;gap:22px}
 .turn .card{display:flex;flex-direction:column;gap:14px;padding:26px}
 .num{font-family:var(--mono);font-size:14px;color:var(--purple2)}
 .turn code{font-family:var(--mono);font-size:15px;line-height:1.7;color:#c9d1d9;background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:12px 14px;display:block}
@@ -609,7 +609,7 @@ h1 .b{background:linear-gradient(95deg,#d2a8ff 0%,#79c0ff 50%,#56d364 100%);-web
         &lt;/svg&gt;
       &lt;/div&gt;
       &lt;div class=&quot;cap&quot;&gt;&lt;span class=&quot;n&quot;&gt;03&lt;/span&gt;&lt;span class=&quot;t&quot;&gt;Ship it&lt;/span&gt;&lt;/div&gt;
-      &lt;div class=&quot;capline&quot;&gt;Engineered software, in production&lt;/div&gt;
+      &lt;div class=&quot;capline&quot;&gt;Engineered software, signed off and shipped&lt;/div&gt;
     &lt;/div&gt;
   &lt;/section&gt;
 
@@ -628,7 +628,7 @@ h1 .b{background:linear-gradient(95deg,#d2a8ff 0%,#79c0ff 50%,#56d364 100%);-web
     &lt;/div&gt;
     &lt;div class=&quot;topic&quot;&gt;
       &lt;svg viewBox=&quot;0 0 24 24&quot; stroke=&quot;#56d364&quot;&gt;&lt;path d=&quot;M12 3 5 6v5c0 4.4 3 8.3 7 9.5 4-1.2 7-5.1 7-9.5V6Z&quot;/&gt;&lt;path d=&quot;m9 12 2 2 4-4&quot;/&gt;&lt;/svg&gt;
-      &lt;div&gt;&lt;b&gt;Humans approve&lt;/b&gt;&lt;span&gt;People sign off at every gate&lt;/span&gt;&lt;/div&gt;
+      &lt;div&gt;&lt;b&gt;Humans approve&lt;/b&gt;&lt;span&gt;People sign off before anything ships&lt;/span&gt;&lt;/div&gt;
     &lt;/div&gt;
   &lt;/section&gt;
 
@@ -647,7 +647,7 @@ h1 .b{background:linear-gradient(95deg,#d2a8ff 0%,#79c0ff 50%,#56d364 100%);-web
 "></iframe>
   <aside class="notes"><ul>
     <li>Let the poster land for a few seconds. Read the question aloud: what if a business idea became something people could click, then something we could ship?</li>
-    <li>One idea, three moments: <b>imagine if</b>, <b>click here</b>, <b>ship it</b>. That is the whole talk.</li>
+    <li>One idea, three moments: <b>imagine if</b>, <b>click here</b>, <b>ship it</b>. That is the whole talk. Today you'll see the first two live; the third is the gated delivery system.</li>
   </ul></aside>
 </section>
 
@@ -706,7 +706,7 @@ h1 .b{background:linear-gradient(95deg,#d2a8ff 0%,#79c0ff 50%,#56d364 100%);-web
   <p class="quote">Show it before you build it. Then <em>build it right.</em></p>
   <aside class="notes"><ul>
     <li>Three gaps: belief, speed, and the hand-off from demo to real engineering.</li>
-    <li>GitHub Copilot now closes the first two in minutes. AI-SDLC closes the third, with people still making the calls.</li>
+    <li>GitHub Copilot now closes the first two in about 20 minutes. AI-SDLC closes the third, with people still making the calls.</li>
   </ul></aside>
 </section>
 
@@ -732,6 +732,7 @@ h1 .b{background:linear-gradient(95deg,#d2a8ff 0%,#79c0ff 50%,#56d364 100%);-web
   <div class="band"><b>AI does the work. People make the decisions.</b><span>Every release is signed off by humans. Agents never approve their own work.</span></div>
   <aside class="notes"><ul>
     <li>Discover first: a showcase is cheap, fast and honest about what is simulated.</li>
+    <li>Say it plainly: “Live today you'll see the first two moments. ‘Ship it’ is the gated delivery system, not a deploy on this stage.”</li>
     <li>Then deliver: the same idea becomes engineered, tested, reviewed software, gated by people.</li>
   </ul></aside>
 </section>
@@ -744,7 +745,7 @@ h1 .b{background:linear-gradient(95deg,#d2a8ff 0%,#79c0ff 50%,#56d364 100%);-web
     <div class="pcard">
       <div class="fields">
         <label>Company<input id="fCompany" type="text" value="Contoso" autocomplete="off" spellcheck="false"></label>
-        <label>Website<input id="fSite" type="text" value="https://www.contoso.com" placeholder="None: fictional company" autocomplete="off" spellcheck="false"></label>
+        <label>Website<input id="fSite" type="text" value="" placeholder="None: fictional company" autocomplete="off" spellcheck="false"></label>
       </div>
       <div class="prompt" id="prompt"></div>
       <div class="row">
@@ -767,7 +768,7 @@ h1 .b{background:linear-gradient(95deg,#d2a8ff 0%,#79c0ff 50%,#56d364 100%);-web
     </div>
   </div>
   <aside class="notes"><ul>
-    <li>Type a company (or ask the room for one), press <b>Copy prompt</b>, paste into GitHub Copilot with Autopilot on, then press <b>Start</b> (or T).</li>
+    <li>Type a company (or ask the room for one), press <b>Copy prompt</b>, paste into GitHub Copilot with Autopilot on, then press <b>Start</b> (or T). When the run finishes, press <b>Stop</b> (or T again) to freeze the real build time for the reveal.</li>
     <li>Leave the Website field empty to treat the company as fictional (no research, safest if the network is slow).</li>
     <li>Say it out loud: “While we talk, Copilot is researching, writing and building. We'll come back in about 20 minutes.”</li>
   </ul></aside>
@@ -881,7 +882,7 @@ h1 .b{background:linear-gradient(95deg,#d2a8ff 0%,#79c0ff 50%,#56d364 100%);-web
   </div>
   <aside class="notes"><ul>
     <li>Switch to GitHub Copilot, open the showcase folder, and open the showcase in a browser. Click through the story.</li>
-    <li>If the run is still finishing, open a showcase built earlier and come back to the live one at the end.</li>
+    <li>If the run is still finishing, open a showcase built earlier and come back to the live one at the end. Say so out loud, and give the real build time.</li>
   </ul></aside>
 </section>
 
@@ -1103,7 +1104,7 @@ h1 .ship{background:linear-gradient(92deg,var(--purple2) 0%,var(--blue) 45%,var(
 
       &lt;div class=&quot;col gate&quot;&gt;
         &lt;div class=&quot;node&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot;&gt;&lt;circle cx=&quot;12&quot; cy=&quot;8&quot; r=&quot;3.2&quot;/&gt;&lt;path d=&quot;M5.5 20a6.5 6.5 0 0 1 13 0&quot;/&gt;&lt;/svg&gt;&lt;/div&gt;
-        &lt;div class=&quot;step&quot;&gt;06&lt;/div&gt;&lt;h3&gt;Human sign-off&lt;/h3&gt;
+        &lt;div class=&quot;step&quot;&gt;06&lt;/div&gt;&lt;h3&gt;Human &lt;span style=&quot;white-space:nowrap&quot;&gt;sign-off&lt;/span&gt;&lt;/h3&gt;
         &lt;div class=&quot;who&quot;&gt;PO · Security · Tech Lead&lt;/div&gt;
         &lt;div class=&quot;lock&quot;&gt;agents never self-approve&lt;/div&gt;
       &lt;/div&gt;
@@ -1150,6 +1151,7 @@ h1 .ship{background:linear-gradient(92deg,var(--purple2) 0%,var(--blue) 45%,var(
 &lt;/html&gt;
 "></iframe>
   <aside class="notes"><ul>
+    <li>Open with: “This is the team that does the ‘Ship it’ part.”</li>
     <li>This is the delivery half. One orchestrator, specialist agents, 21 reusable skills.</li>
     <li>Point to the gold gate: people sign off before anything ships.</li>
   </ul></aside>
@@ -1179,7 +1181,7 @@ h1 .ship{background:linear-gradient(92deg,var(--purple2) 0%,var(--blue) 45%,var(
     <article class="card"><span class="num">02</span><h3>Run one prompt</h3>
       <code>Use the ait-idea skill to find 1 business use case for &lt;Company&gt;, then the ait-product-showcase skill to build it.</code></article>
     <article class="card"><span class="num">03</span><h3>Show, then ship</h3>
-      <p>Open the showcase with your stakeholders. If it's worth pursuing, let AI-SDLC take it to production.</p></article>
+      <p>Open the showcase with your stakeholders. If it's worth pursuing, hand the yes to AI-SDLC: agents build it, people sign off before it ships.</p></article>
   </div>
   <div class="works"><span class="wl">Works with</span>
     <span class="wc">GitHub Copilot app</span><span class="wc">GitHub Copilot CLI</span><span class="wc">VS Code</span><span class="wc plus">+ your AI tool</span>
@@ -1271,7 +1273,7 @@ h1 .ship{background:linear-gradient(92deg,var(--purple2) 0%,var(--blue) 45%,var(
   // prompt
   var fc=document.getElementById('fCompany'),fs=document.getElementById('fSite'),pr=document.getElementById('prompt');
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-  function slug(s){return String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'company';}
+  function slug(s){s=String(s);if(s.normalize)s=s.normalize('NFD').replace(/[\u0300-\u036f]/g,'');return s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'company';}
   function segs(){
     var c=fc.value.trim()||'<Company>',w=fs.value.trim(),s=[];
     s.push(['Run on autopilot: use the '],['ait-idea','sk'],[' skill to find '],['1','b'],[' business use case for '],[c,'hl']);
@@ -1293,21 +1295,22 @@ h1 .ship{background:linear-gradient(92deg,var(--purple2) 0%,var(--blue) 45%,var(
     function fallback(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);done();}});
 
   // build clock
-  var TARGET=20*60, t0=null, digits=document.getElementById('digits'), tchip=document.getElementById('tchip'), tbar=document.getElementById('tbar'), sb=document.getElementById('startBtn'), built=document.getElementById('builtIn');
+  var TARGET=20*60, t0=null, t1=null, digits=document.getElementById('digits'), tchip=document.getElementById('tchip'), tbar=document.getElementById('tbar'), sb=document.getElementById('startBtn'), built=document.getElementById('builtIn');
   function fmt(s){s=Math.max(0,Math.floor(s));return (s<600?'0':'')+Math.floor(s/60)+':'+('0'+s%60).slice(-2);}
   function tick(){
-    var s=t0?(Date.now()-t0)/1000:0, f=fmt(s);
+    var s=t0?((t1||Date.now())-t0)/1000:0, f=fmt(s);
     digits.textContent=f;tchip.textContent=f;tbar.style.width=Math.min(100,s/TARGET*100)+'%';
     document.body.classList.toggle('timer-on',!!t0);
     document.body.classList.toggle('t-warm',!!t0&&s>=TARGET-180&&s<TARGET);
     document.body.classList.toggle('t-over',!!t0&&s>=TARGET);
     built.textContent=t0?f:'~20 min';
-    sb.textContent=t0?'Running':'Start';
+    sb.textContent=!t0?'Start':(t1?'Stopped':'Stop');
   }
-  function toggleTimer(){if(!t0){t0=Date.now();store('t0',String(t0));}tick();}
+  // Start, then Stop to freeze the real build time shown on the reveal slide
+  function toggleTimer(){if(!t0){t0=Date.now();t1=null;store('t0',String(t0));store('t1',null);}else if(!t1){t1=Date.now();store('t1',String(t1));}tick();}
   sb.addEventListener('click',toggleTimer);
-  document.getElementById('resetBtn').addEventListener('click',function(){t0=null;store('t0',null);tick();});
-  var st=load('t0');if(st&&!isNaN(+st)&&Date.now()-+st<3*3600*1000)t0=+st;
+  document.getElementById('resetBtn').addEventListener('click',function(){t0=null;t1=null;store('t0',null);store('t1',null);tick();});
+  var st=load('t0');if(st&&!isNaN(+st)&&Date.now()-+st<3*3600*1000){t0=+st;var se=load('t1');if(se&&!isNaN(+se)&&+se>=t0)t1=+se;}
   setInterval(tick,1000);tick();
 
   // reveal
