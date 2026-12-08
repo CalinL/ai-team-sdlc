@@ -217,7 +217,9 @@ branch.
    changes are on the branch; a failed or unchecked task's commits block publishing.
 5. **Three different approvals.**
    - A **gate** is met by its own evidence: a contract-mode external gate by its human receipt and
-     the human's confirmation (`ait-contract-mode` §7).
+     the human's confirmation, or, only for a gate the contract lists in `autonomy.delegable_gates`
+     (each before `build`), by a delegated receipt under a standing delegation the human confirmed
+     once in `delivery/approvals.md` (`ait-contract-mode` §7).
    - **Release sign-off** approves the release-candidate commit: three approvers, each from a real
      human turn (Human-in-the-loop). If they approve in pull-request comments, the human relays the
      quote or the link in the session; that comment is not the pull request's approving review. The
@@ -239,7 +241,7 @@ only `state.json`, `plan.md`, `inbox/` (with `inbox/processed/`) and, in contrac
 `path-check` baselines. It never creates `decisions.md`, `changes.md` or a `tasks.md` projection,
 and no artifact's only copy may live there: deleting the folder, or cloning the repo elsewhere,
 loses no requirement, spec, decision, result, approval or release record. `delivery/approvals.md`
-holds only human-sourced records (sign-off, human gate confirmations, human waivers); agent gate
+holds only human-sourced records (sign-off, human gate confirmations, human standing-delegation confirmations, human waivers); agent gate
 results stay in `state.json` and `delivery/results/`.
 
 ## Authorship lineage (all modes)

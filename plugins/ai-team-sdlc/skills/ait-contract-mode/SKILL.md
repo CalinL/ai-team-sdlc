@@ -69,6 +69,10 @@ point to its numbered sections (e.g. "`ait-contract-mode` §7").
     resolve under the effective `paths.specs`; every `external_gates[].before` ∈ {`stories`,
     `prototype`, `specs`, `build`, `signoff`}; gate `id`s are unique.
   - When `review:` exists: `independence` ∈ {`off`, `warn`, `required`}.
+  - When `contract.autonomy:` exists (1.2.0): `delegation` is a relative path with no `..` (the host's
+    standing-delegation file, required); `delegable_gates` is a non-empty list of existing gate `id`s, **each with
+    `before: build`**. A gate before `signoff` (release acceptance) or before `stories`, `prototype` or
+    `specs` is never delegable: naming one is an error.
   - Unknown keys → a warning, then ignored.
 - Defaults: `stages.design` = `true`; `stages.prototype` = `spike`. Unset keys (a set key is
   always honored exactly):
@@ -161,6 +165,23 @@ Task kinds, in this order (each task records its `kind` in `state.json`):
   4. `delivery/approvals.md` holds the human's **confirmation** of that gate id and digest: a verbatim
      quote or reference, recorded the first time the human confirms, as for sign-off. The
      confirmation is persisted, so it survives resume.
+- **Delegated receipt (1.2.0; only a gate in `contract.autonomy.delegable_gates`).** Item 4 is also
+  met, without a per-receipt confirmation, when **all** of these hold (items 1–3 still apply):
+  - the receipt's `accepted_by` says `delegated` and names the standing delegation's `id`;
+  - it is a **clean renewal**: its front matter declares `verdict: conforms`, `new_conditions: none`,
+    `guarded_changes: none` and `t3_escalation: none`, and a `card_digest` equal to its `digest`
+    (the architecture owner's check of that exact card);
+  - `delivery/approvals.md` already holds a **human** confirmation of this gate for the same
+    `artifact` path (an earlier digest): a first acceptance is always a human's;
+  - the file at `contract.autonomy.delegation` exists and has `status: active`, a non-empty `id`,
+    `accepted_by` and `accepted_at`, and its `delegable` list matches the receipt's path;
+  - `delivery/approvals.md` holds the human's confirmation of **that standing delegation**: its `id`
+    and the current digest (§13) of the delegation file, a verbatim quote from a human turn,
+    recorded once when the human gives it (as for a gate confirmation). A changed delegation file
+    (new digest) or `status` other than `active` means no delegated receipt is valid until the human
+    confirms again.
+  The team still never writes or edits a receipt; a delegated one is written by the host's own
+  recorder under the host's checks. A receipt that fails any condition is not met (blocked as below).
 - **Not met** → the task and its dependents are `blocked` with `blockedBy: external:<id>`, and
   **no retry is consumed**. Other ready tasks continue; the run pauses only when no task is ready.
 - On **every loop iteration and every resume**, re-check blocked tasks: when the gate is met they
@@ -194,8 +215,8 @@ Added to every task's `requiredGates` in contract mode.
 - **Before each dispatch**, record a baseline in the tracking store: the `HEAD` commit,
   `git status --porcelain=v1 -uall`, and a SHA-256 of every path that is changed or untracked
   at that moment. Also record the SHA-256 (or "absent") of `contract.brief`,
-  `contract.requirements`, `.github/ai-sdlc.yml`, `delivery/approvals.md` and every existing
-  file matching an `external_gates[].file` pattern (`{spec}` and `{version}` read as `*`),
+  `contract.requirements`, `.github/ai-sdlc.yml`, `delivery/approvals.md`, `contract.autonomy.delegation`
+  (when set) and every existing file matching an `external_gates[].file` pattern (`{spec}` and `{version}` read as `*`),
   **whether or not Git tracks or ignores them**.
 - **After the task**, candidates = `git diff --name-only <baseline HEAD>` ∪ the untracked paths
   now ∪ the baseline's changed paths (renames: both names), plus those inputs whose hash changed,
@@ -207,7 +228,7 @@ Added to every task's `requiredGates` in contract mode.
 - **Per changed path, in order** (the first match decides):
   1. under `frozen` → **fail**;
   2. `contract.brief`, `contract.requirements`, `.github/ai-sdlc.yml`, `delivery/approvals.md`,
-     or a file matching an `external_gates[].file` pattern → **fail** (no exception, even inside
+     `contract.autonomy.delegation` (when set), or a file matching an `external_gates[].file` pattern → **fail** (no exception, even inside
      `decisions.dir`);
   3. a **new** file in `decisions.dir` whose status is `proposed_status` → allowed;
   4. under `protected` or in `decisions.dir` → **fail**;
@@ -265,6 +286,9 @@ Acceptance binds to **content**, not to a label.
   `protected` or `frozen`, or existing decision records.
 - Never set a record to `accepted_status`, and never count an agent's own message as a human
   confirmation or approval.
+- A delegated receipt (§7) is valid only for a gate in `contract.autonomy.delegable_gates` (each
+  `before: build`), and only under a standing delegation the human confirmed in
+  `delivery/approvals.md`. Release acceptance, sign-off and every other gate stay human, always.
 - The safety floors in `ait-conventions` win over any contract setting or host rule.
 - Limits stay with the host (CLI session limits such as `--max-ai-credits`, a soft cap) and the
   existing retry rule. Contract mode adds none.

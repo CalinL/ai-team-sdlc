@@ -24,6 +24,9 @@ contract:
     - { id: prototype-accepted, before: specs, file: "specs/ui/ACCEPTED.md" }
     - { id: spec-conformance, before: build, file: "delivery/conformance/{spec}.md" }
     - { id: release-acceptance, before: signoff, file: "delivery/results/acceptance-{version}.md" }
+  autonomy:                                 # OPTIONAL (1.2.0). Omit it and every gate stays human-confirmed
+    delegation: .github/delegation.yml      # the host's standing-delegation file (written by the human only)
+    delegable_gates: [spec-conformance]     # only gates with before: build; never release acceptance
 review:
   independence: required
 ```
@@ -42,6 +45,7 @@ Run every check and report **all** errors together; any error stops the run.
 | 6 | every `external_gates[].before` ∈ {`stories`, `prototype`, `specs`, `build`, `signoff`} | gates are listed |
 | 7 | `external_gates[].id` values are unique | gates are listed |
 | 8 | `review.independence` ∈ {`off`, `warn`, `required`} | `review:` exists |
+| 9 | `autonomy.delegation` is relative with no `..`; every `autonomy.delegable_gates[]` is an existing gate `id` whose `before` is `build` | `contract.autonomy:` exists |
 | — | Unknown keys → **warning** only, then ignored | always |
 
 Example error report:
@@ -74,6 +78,37 @@ id and digest. Record that confirmation the first time the human gives it, for e
 ```markdown
 ### External gate confirmed — prototype-accepted
 - Gate: prototype-accepted · Artifact: specs/ui/ · Digest: <sha256>
+- Confirmed by: <human name> · <ISO timestamp>
+- Quote: "<verbatim confirmation from the human turn>"
+```
+
+### Delegated receipt (1.2.0, only a gate in `autonomy.delegable_gates`)
+Written by the host's own recorder under the host's checks, never by the team. Same schema, with
+`accepted_by` naming the delegation, for example:
+
+```markdown
+---
+status: accepted
+accepted_by: "ma-software-factory (delegated, DLG-1): clean renewal, no new condition"
+accepted_at: 2026-12-08
+artifact: specs/features/001-x/001-x.md
+digest: <sha256>
+verdict: conforms
+new_conditions: none
+guarded_changes: none
+t3_escalation: none
+card_digest: <sha256, the same as digest>
+---
+```
+
+It meets §7 item 4 only when it is a clean renewal of a gate a human confirmed before for the same
+`artifact`, and while the delegation file is `status: active` with its `id`, `accepted_by`
+and `accepted_at`, lists the receipt's path in `delegable`, and `delivery/approvals.md` holds the
+human's one-time confirmation of that delegation and the file's current digest:
+
+```markdown
+### Standing delegation confirmed — DLG-1
+- Delegation: .github/delegation.yml · Digest: <sha256> · Gates: spec-conformance
 - Confirmed by: <human name> · <ISO timestamp>
 - Quote: "<verbatim confirmation from the human turn>"
 ```
