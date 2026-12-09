@@ -22,8 +22,9 @@ Check permissions in your interface before an unattended run. In CLI, manual app
 in autopilot denies requests needing approval rather than stopping to ask. Use the
 interactive guided route if an unattended run cannot be safely authorized.
 
-**Using the App?** Keep the session in your chosen local repository, not a new working
-tree or cloud sandbox. Paste the same prompt below into the project's agent session.
+**Using the App?** Keep the session on **Environment: This computer** and **Workspace:
+Current checkout** of your chosen folder, not a new worktree or Cloud. Paste the same prompt
+below into that session.
 
 ```text
 Run on autopilot: use the ait-idea skill to find 2 business use cases for
@@ -40,6 +41,11 @@ a NOT READY discovery must not be treated as an approved build input.
 **Your job while it runs:** open the one-pagers and brief as they appear, understand the
 problem, and note what would make the pitch compelling. Do not edit files being generated.
 A file appearing on disk does not mean it has passed review.
+
+**How long it takes:** in our rehearsal, discovery took about 8.5 minutes; discovery plus the
+build took about 28 minutes and still had not finished its final handoff, so allow longer.
+The fast track means fewer prompts, not a fixed duration. Judge
+progress by the final READY/BLOCKED report, not by files appearing or the session ending.
 
 ## Guided route
 
