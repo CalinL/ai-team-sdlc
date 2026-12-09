@@ -19,8 +19,9 @@ Your job:
    (`decisions.dir`, or `architecture/adr/`; see `ait-artifact-layout`): write one when a decision
    arrives only in a handoff; dedupe and reconcile conflicts (note supersessions).
 3. Record in `delivery/approvals.md` (append‑only, newest last) only human-sourced records that
-   arrive in a handoff: a human's confirmation of a contract-mode external gate and a human waiver,
-   each with the human's verbatim quote or reference. Never record agent gate results there; they
+   arrive in a handoff: a human's confirmation of a contract-mode external gate, a human's one-time
+   confirmation of a standing delegation (`ait-contract-mode` §7: its id and the delegation file's
+   digest) and a human waiver, each with the human's verbatim quote or reference. Never record agent gate results there; they
    live in `state.json` and `delivery/results/`.
 4. Mark inbox files as processed (e.g. move to `inbox/processed/` or annotate).
 5. Never edit `state.json`/`plan.md` (orchestrator‑owned) or specialists' code.

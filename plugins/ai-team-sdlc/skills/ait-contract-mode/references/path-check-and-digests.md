@@ -71,7 +71,7 @@ Keep `<dir>` inside the run's git-ignored tracking store, e.g.
 survives a resume.
 
 **Watched inputs.** Pass the same list to both calls: `contract.brief`, `contract.requirements`,
-`.github/ai-sdlc.yml`, `delivery/approvals.md`, and every `external_gates[].file` with `{spec}` and
+`.github/ai-sdlc.yml`, `delivery/approvals.md`, `contract.autonomy.delegation` (1.2.0, when set), and every `external_gates[].file` with `{spec}` and
 `{version}` replaced by `*`. They are hashed on disk, **whether Git tracks, ignores or doesn't know
 them**, so a gitignored brief or a new receipt is still seen. Globs follow one rule in both shells,
 for watching and for classifying: `*`, `?` and `[..]` match within one path component, and a whole
@@ -210,8 +210,8 @@ Notes:
 Then classify each reported path (paths in `ai-sdlc.yml` are prefixes relative to the repo root);
 **the first match decides**:
 1. under any `frozen` entry → **fail**;
-2. `contract.brief`, `contract.requirements`, `.github/ai-sdlc.yml`, `delivery/approvals.md`, or a
-   file matching an `external_gates[].file` pattern → **fail** (no exception, even inside
+2. `contract.brief`, `contract.requirements`, `.github/ai-sdlc.yml`, `delivery/approvals.md`,
+   `contract.autonomy.delegation` (when set), or a file matching an `external_gates[].file` pattern → **fail** (no exception, even inside
    `decisions.dir`);
 3. a **new** file in `decisions.dir` (absent at baseline: not in `hashes` and not in
    `<baseline HEAD>`) whose status is `proposed_status` → **allowed**, even when `decisions.dir`

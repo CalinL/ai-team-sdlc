@@ -213,6 +213,12 @@ no silent fallback to default mode. Unknown keys only produce a warning. (An omi
   receipt is accepted, the digest is current, and you have confirmed it once in the chat (recorded
   in `delivery/approvals.md`). Commands to compute digests are in the skill's
   `references/path-check-and-digests.md`.
+- **Delegated gate-2 renewals (1.2.0, opt-in).** With `contract.autonomy` set, a gate listed in
+  `delegable_gates` (only gates before `build`, such as `spec-conformance`) is also met by a receipt the
+  host's own recorder writes under your **standing delegation**, when it is a clean renewal of a gate you
+  confirmed before (`ait-contract-mode` §7). You confirm the delegation once, in the chat, and it is
+  recorded in `delivery/approvals.md`; changing or revoking the delegation file stops it at once.
+  Release acceptance and sign-off are never delegable.
 - **`path-check`** runs after every task: it fails if the task changed anything under `frozen`,
   `protected` or `decisions.dir` (adding a new `Proposed` decision record is the one exception), and
   it also runs your `path_check` command when set. It also fails if the task changed the brief, the

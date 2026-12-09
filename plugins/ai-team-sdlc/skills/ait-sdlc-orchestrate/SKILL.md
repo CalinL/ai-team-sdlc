@@ -24,6 +24,14 @@ task tool, or the owner agent isn't available) may you do a task yourself: say s
 before the first task, apply the task's `skill` acting as its owner, one task at a time, and
 record `dispatch: "inline"` on the task.
 
+**Embedded orchestrator (1.2.0).** A host's own session agent (for example one that runs a whole
+milestone for an architecture owner in one session) may apply this skill as the run's orchestrator:
+it plans, dispatches each task to its owner agent one level deep, runs the gates, keeps the tracking
+store, has the Scribe process the inbox, and commits, exactly as below. Nothing here, in
+`ait-conventions` or in `ait-contract-mode` is relaxed for it; the host's own rules add to these,
+never replace them. It records `"orchestrator": "<its agent name>"` in `state.json` on start or
+resume.
+
 ## When to use
 - "Implement this spec / these PRDs end‑to‑end", "run the full SDLC", "build this feature and ship it".
 - Resuming a previous run after a failure or pause.
@@ -134,7 +142,8 @@ Repeat until no ready tasks remain:
    - Any gate **failed/skipped‑required** → keep task open, capture the failure in the inbox,
      re‑dispatch with the failure context (bump `retries`; after 2, mark `blocked` and surface).
 5. After each batch, process `inbox/*.md` into committed decision records and
-   `delivery/approvals.md` (human gate confirmations and waivers only; agent gate results stay in
+   `delivery/approvals.md` (human gate confirmations, standing-delegation confirmations and waivers
+   only; agent gate results stay in
    `state.json` and `delivery/results/`) — invoke the
    **Scribe** agent (`ai-team-sdlc:ait-scribe` in the Copilot CLI), or, only when no agent can be
    dispatched, do it inline yourself using the Scribe conventions, then move processed files to
