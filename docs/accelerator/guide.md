@@ -34,7 +34,7 @@ in showcase/<company>/. Use its brief as the product requirements, with its one-
 and research as narrative, brand and evidence context—not a UI to reproduce.
 ```
 
-By default the idea skill writes to `showcase/<company>/` and the showcase skill to `showcase/<use-case>/`. The brief drives the product experience; the one-pager
+By default the idea skill writes to `showcase/<company>/` and the showcase skill usually to `showcase/<use-case>/`; it may use the company folder instead, so take the exact `v1.html` path from the final report. The brief drives the product experience; the one-pager
 is the pitch, not a screen design. The skills own file naming, review and stop conditions;
 a NOT READY discovery must not be treated as an approved build input.
 
@@ -42,8 +42,9 @@ a NOT READY discovery must not be treated as an approved build input.
 problem, and note what would make the pitch compelling. Do not edit files being generated.
 A file appearing on disk does not mean it has passed review.
 
-**How long it takes:** in our rehearsal, discovery took about 8.5 minutes; discovery plus the
-build took about 28 minutes and still had not finished its final handoff, so allow longer.
+**How long it takes:** across our rehearsals, discovery took 8–17 minutes and discovery plus
+the build took 28–48 minutes. One complete fast-track run used about 550 AI credits; check
+`/usage` before starting.
 The fast track means fewer prompts, not a fixed duration. Judge
 progress by the final READY/BLOCKED report, not by files appearing or the session ending.
 
@@ -111,7 +112,7 @@ passed, what remains, and any blockers.
 
 ### 5. Inspect, refine, replay
 
-Open the generated `showcase/<use-case>/v1.html` in a browser. Start **Simulate** with a click.
+Open the generated `v1.html` (path in the final report, usually `showcase/<use-case>/`) in a browser. Start **Simulate** with a click.
 Read the bottom transcript, test the controls actually supplied, and inspect the critical
 flows yourself. Speech availability depends on the browser; missing narration must leave
 the transcript and manual walkthrough usable.
