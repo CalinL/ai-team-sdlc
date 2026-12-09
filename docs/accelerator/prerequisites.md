@@ -184,18 +184,19 @@ Replace `<https://www.company.com>` with your target company's actual public sit
 ```text
 Check setup only. Do not start discovery or a showcase.
 1. Confirm the ait-idea and ait-product-showcase skills load.
-2. Fetch <https://www.company.com> with your web fetch tool.
-3. Open that page with Playwright MCP. If step 2 worked, a bot block here is a warning, not a failure.
+2. Fetch <https://www.company.com> with your web fetch tool. If that page is blocked, fetch one other public page on the same site (such as About or Newsroom) and report a warning.
+3. Open that page with Playwright MCP. If step 2 passed or gave a warning, a bot block here is a warning, not a failure.
 4. Create a small temporary HTML file in this folder and open it with Playwright MCP. If file:// is blocked (the default), serve it on localhost instead. Then stop any server and delete the file.
 5. Start two independent review subagents, each asked only to reply "ready", and report whether both replied.
 Report each step as passed, warning or failed.
 ```
 
-Approve the fetch, file, browser and local-server requests when asked; it takes about a minute. Read the
+Approve the fetch, file, browser and local-server requests when asked; it takes one to two minutes. Read the
 report: the session finishing does not mean the checks passed.
 
-**Ready to start when:** steps 1, 2 and 4 passed; step 3 passed or warning; and, for the
-showcase, step 5 passed.
+**Ready to start when:** steps 1 and 4 passed; steps 2 and 3 passed or warning; and, for the
+showcase, step 5 passed. Many company home pages block automated fetches; research can still
+use other public pages.
 
 Two independent reviewers are required for the unattended showcase path. Ideation permits
 its documented, disclosed self-review fallback when reviewers are unavailable, but that

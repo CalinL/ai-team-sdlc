@@ -67,7 +67,7 @@ In **your own workspace's `showcase/<company>/` and `showcase/<use-case>/` folde
 
 - A cited research dossier with company context, evidence classes, brand guidance, and ranked ideas.
 - Two company-styled HTML one-pagers and two Markdown prototype briefs.
-- One self-contained `showcase/<use-case>/v1.html` showcase with realistic simulated data,
+- One self-contained `v1.html` showcase (usually in `showcase/<use-case>/`) with realistic simulated data,
   working interactions, and a Simulate tour with narration, transcript, and controls.
 - Verification and review findings, with an honest **READY** or **BLOCKED** outcome.
 

@@ -337,7 +337,7 @@ after completing setup. It connects the two skills without restating their workf
 <ul>
 <li>A cited research dossier with company context, evidence classes, brand guidance, and ranked ideas.</li>
 <li>Two company-styled HTML one-pagers and two Markdown prototype briefs.</li>
-<li>One self-contained <code>showcase/&lt;use-case&gt;/v1.html</code> showcase with realistic simulated data,
+<li>One self-contained <code>v1.html</code> showcase (usually in <code>showcase/&lt;use-case&gt;/</code>) with realistic simulated data,
   working interactions, and a Simulate tour with narration, transcript, and controls.</li>
 <li>Verification and review findings, with an honest <strong>READY</strong> or <strong>BLOCKED</strong> outcome.</li>
 </ul>
@@ -513,16 +513,17 @@ that folder's <strong>Interactive</strong> session. No different prompt is neede
 Replace <code>&lt;https://www.company.com&gt;</code> with your target company's actual public site.</p>
 <div class="prompt-block"><span class="snippet-label">Paste into Copilot</span><pre><code class="language-text">Check setup only. Do not start discovery or a showcase.
 1. Confirm the ait-idea and ait-product-showcase skills load.
-2. Fetch &lt;https://www.company.com&gt; with your web fetch tool.
-3. Open that page with Playwright MCP. If step 2 worked, a bot block here is a warning, not a failure.
+2. Fetch &lt;https://www.company.com&gt; with your web fetch tool. If that page is blocked, fetch one other public page on the same site (such as About or Newsroom) and report a warning.
+3. Open that page with Playwright MCP. If step 2 passed or gave a warning, a bot block here is a warning, not a failure.
 4. Create a small temporary HTML file in this folder and open it with Playwright MCP. If file:// is blocked (the default), serve it on localhost instead. Then stop any server and delete the file.
 5. Start two independent review subagents, each asked only to reply &quot;ready&quot;, and report whether both replied.
 Report each step as passed, warning or failed.
 </code></pre><button class="copy-button" type="button" hidden>Copy</button></div>
-<p>Approve the fetch, file, browser and local-server requests when asked; it takes about a minute. Read the
+<p>Approve the fetch, file, browser and local-server requests when asked; it takes one to two minutes. Read the
 report: the session finishing does not mean the checks passed.</p>
-<p><strong>Ready to start when:</strong> steps 1, 2 and 4 passed; step 3 passed or warning; and, for the
-showcase, step 5 passed.</p>
+<p><strong>Ready to start when:</strong> steps 1 and 4 passed; steps 2 and 3 passed or warning; and, for the
+showcase, step 5 passed. Many company home pages block automated fetches; research can still
+use other public pages.</p>
 <p>Two independent reviewers are required for the unattended showcase path. Ideation permits
 its documented, disclosed self-review fallback when reviewers are unavailable, but that
 does not silently satisfy the showcase's independent-review requirement.</p>
@@ -594,14 +595,15 @@ ait-product-showcase skill to build an executive showcase from use case 01
 in showcase/&lt;company&gt;/. Use its brief as the product requirements, with its one-pager
 and research as narrative, brand and evidence context—not a UI to reproduce.
 </code></pre><button class="copy-button" type="button" hidden>Copy</button></div>
-<p>By default the idea skill writes to <code>showcase/&lt;company&gt;/</code> and the showcase skill to <code>showcase/&lt;use-case&gt;/</code>. The brief drives the product experience; the one-pager
+<p>By default the idea skill writes to <code>showcase/&lt;company&gt;/</code> and the showcase skill usually to <code>showcase/&lt;use-case&gt;/</code>; it may use the company folder instead, so take the exact <code>v1.html</code> path from the final report. The brief drives the product experience; the one-pager
 is the pitch, not a screen design. The skills own file naming, review and stop conditions;
 a NOT READY discovery must not be treated as an approved build input.</p>
 <p><strong>Your job while it runs:</strong> open the one-pagers and brief as they appear, understand the
 problem, and note what would make the pitch compelling. Do not edit files being generated.
 A file appearing on disk does not mean it has passed review.</p>
-<p><strong>How long it takes:</strong> in our rehearsal, discovery took about 8.5 minutes; discovery plus the
-build took about 28 minutes and still had not finished its final handoff, so allow longer.
+<p><strong>How long it takes:</strong> across our rehearsals, discovery took 8–17 minutes and discovery plus
+the build took 28–48 minutes. One complete fast-track run used about 550 AI credits; check
+<code>/usage</code> before starting.
 The fast track means fewer prompts, not a fixed duration. Judge
 progress by the final READY/BLOCKED report, not by files appearing or the session ending.</p>
 <h2 id="run-guided-route">Guided route</h2>
@@ -648,7 +650,7 @@ Do not start a second build in the same workspace or send duplicate build reques
 passed, what remains, and any blockers.
 </code></pre><button class="copy-button" type="button" hidden>Copy</button></div>
 <h3 id="run-5-inspect-refine-replay">5. Inspect, refine, replay</h3>
-<p>Open the generated <code>showcase/&lt;use-case&gt;/v1.html</code> in a browser. Start <strong>Simulate</strong> with a click.
+<p>Open the generated <code>v1.html</code> (path in the final report, usually <code>showcase/&lt;use-case&gt;/</code>) in a browser. Start <strong>Simulate</strong> with a click.
 Read the bottom transcript, test the controls actually supplied, and inspect the critical
 flows yourself. Speech availability depends on the browser; missing narration must leave
 the transcript and manual walkthrough usable.</p>
