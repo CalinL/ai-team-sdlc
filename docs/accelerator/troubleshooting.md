@@ -11,12 +11,12 @@ Do not bypass policy, fabricate evidence, or silently substitute tooling to fini
 | Installation or access denied | Follow your approved device/organization process. Close relevant Copilot sessions before retrying a plugin update if files are in use; do not uninstall working components reflexively. |
 | App access blocked but CLI works | App and CLI policies are separate. Ask your administrator about App access; switching interfaces is not a policy bypass. |
 | App cannot see a skill or browser tool | Check **Customize > Plugins / Skills / MCP**, restart the session and run the shared setup check. Confirm existing configuration before adding duplicates. |
-| App outputs are not in the selected folder | Check the session's execution location. A working tree or cloud sandbox has a different workspace; use the local repository route in prerequisites for the documented paths. |
+| App outputs are not in the selected folder | A new worktree or Cloud session writes somewhere else. Set **Environment: This computer** and **Workspace: Current checkout** (see [prerequisites](prerequisites.md#4-connect-your-workspace-and-start-a-session)). |
 | A skill is missing | CLI: inspect `/skills` and `/plugin`. App: check **Customize > Plugins / Skills**. Update the team plugin and restart the session. Confirm that both named skills load before research. |
 | Public research cannot fetch the site | Report the limitation. Supply public-safe source excerpts with source references, or choose an accessible public source. Never cite from memory. |
 | Research is NOT READY | Read the open findings. Fix them within ideation's remaining budget. Do not pass an incomplete brief into showcase. |
 | Playwright MCP is unavailable | Check Node.js, permissions, browser installation and allowed server policy. CLI: inspect `/mcp`. App: check **Customize > MCP**. Do not replace it silently with a Python browser runner. |
-| Web page opens but local HTML does not | Check the MCP server's local-file access options, tool permissions and path restrictions; see the configuration reference below. Retry the temporary-file smoke test. |
+| Web page opens but local HTML does not | Normal: Playwright MCP blocks `file://` by default. Approve Copilot's request to serve the page on localhost and rerun the setup check; no MCP configuration change is needed. |
 | Browser verification cannot run | Keep the showcase BLOCKED. Manual clicks can improve a draft but cannot silently pass the required browser gate. |
 | Review subagents are unavailable | Report ideation's self-review if used. The unattended showcase remains BLOCKED; human review/waiver requires explicit user action under the skill contract. |
 | Model or usage allowance is exhausted | Inspect `/usage` and applicable limits. Save the exact source/output paths and findings; resume with the existing artifact when access is restored. Do not start a new version automatically. |

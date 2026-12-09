@@ -387,7 +387,7 @@ criteria are the same; installation and session controls differ.</p>
 </tr>
 <tr>
 <td>Workspace</td>
-<td>Add a local folder under <strong>Projects</strong>, then run in the <strong>local repository</strong>.</td>
+<td><strong>Sessions &gt; + &gt; Open local folder</strong>; set <strong>Environment: This computer</strong> and <strong>Workspace: Current checkout</strong>.</td>
 <td>Start <code>copilot</code> in your fresh folder.</td>
 </tr>
 <tr>
@@ -427,17 +427,20 @@ Restart the session if new tools or skills do not appear.</p>
 Initialize it as a Git repository by running <code>git init</code> in a terminal opened in that
 folder. Git is already a prerequisite; this does not require Copilot CLI or PowerShell 7.
 The repository makes ideation's default <code>showcase/&lt;company&gt;/</code> output match the showcase handoff.</p>
-<p>In the App, use the add-project control beside <strong>Projects</strong>, choose
-<strong>Local folder or repository</strong>, and select that folder.</p>
-<p>Below the prompt field, choose execution in the <strong>local repository</strong>, not a new
-working tree or cloud sandbox, so the documented <code>showcase/</code> paths stay in your chosen folder.
+<p>In the App, click <strong>+</strong> next to <strong>Sessions</strong>; under <strong>Start session in</strong>, choose
+<strong>Open local folder</strong> and select that folder.</p>
+<p>Below the prompt box, set <strong>Environment: This computer</strong> (not Cloud) and
+<strong>Workspace: Current checkout</strong> (not New worktree), so the documented <code>showcase/</code> paths
+stay in your chosen folder.
 Choose <strong>Interactive</strong> initially and a capable model. Run the
-<a href="#setup-4-prove-the-core-path-works">shared setup check</a> in that project's agent session,
+<a href="#setup-4-prove-the-core-path-works">shared setup check</a> in that folder's session,
 not in a general Chat.</p>
 <p>For the fast track, select <strong>Autopilot</strong> from the mode picker after checking permissions;
-<code>/autopilot</code> is also available. Tool auto-approval is a separate setting, not a prerequisite
-to enable blindly. If permissions cannot be safely authorized, stay Interactive and use
-the guided route. The CLI continuation-limit flag below is not an App setup command.</p>
+<code>/autopilot</code> is also available. Tool permissions are a separate setting (click the mode
+below the prompt field &gt; <strong>Tool permissions</strong>: <strong>Ask every time</strong>, <strong>Assisted</strong> or
+<strong>Approve all</strong>), not a prerequisite to approve blindly. If permissions cannot be safely
+authorized, stay Interactive and use the guided route. The CLI continuation-limit flag below
+is not an App setup command.</p>
 <p>Then go to the <a href="#run">Accelerator guide</a>. The same skill prompts apply.</p>
 <p>App references: <a href="https://docs.github.com/en/copilot/get-started/quickstart-copilot-app">Quickstart</a> |
 <a href="https://docs.github.com/en/copilot/how-tos/github-copilot-app/customize-github-copilot-app">Plugins, skills and MCP</a> |
@@ -484,7 +487,7 @@ copilot plugin install ai-team-sdlc@ai-team-sdlc
 If an MCP server named <code>playwright</code> already exists, inspect its configuration using <code>/mcp</code>
 rather than creating a conflicting entry.</p>
 <p>Other platforms can use a supported installed browser; follow the
-<a href="https://github.com/microsoft/playwright-mcp#browser-configuration">Playwright MCP configuration</a>.
+<a href="https://github.com/microsoft/playwright-mcp#configuration">Playwright MCP configuration</a>.
 The browser tool and web research are separate checks: opening a page does not prove that
 research is available.</p>
 <h2 id="setup-3-create-a-fresh-workspace">3. Create a fresh workspace</h2>
@@ -505,17 +508,21 @@ approve only the access needed for the task. Inspect <code>/permissions</code> a
 decision, explained below; broad permission approval is never an automatic setup step.</p>
 <h2 id="setup-4-prove-the-core-path-works">4. Prove the core path works</h2>
 <p><strong>Shared check:</strong> CLI users paste into the active CLI session; App users paste into
-the connected project's <strong>Interactive</strong> agent session. No different prompt is needed.</p>
+that folder's <strong>Interactive</strong> session. No different prompt is needed.</p>
 <p>Paste this <strong>prompt into Copilot</strong> before starting the Accelerator:
 Replace <code>&lt;https://www.company.com&gt;</code> with your target company's actual public site.</p>
-<div class="prompt-block"><span class="snippet-label">Paste into Copilot</span><pre><code class="language-text">Check setup only: confirm ait-idea and ait-product-showcase load, fetch
-&lt;https://www.company.com&gt;, and use Playwright MCP to open both that page
-and a temporary local HTML file. Remove your temporary file afterward.
-Report passed, failed or unavailable checks and whether independent
-review subagents are available. Do not start discovery or a showcase.
+<div class="prompt-block"><span class="snippet-label">Paste into Copilot</span><pre><code class="language-text">Check setup only. Do not start discovery or a showcase.
+1. Confirm the ait-idea and ait-product-showcase skills load.
+2. Fetch &lt;https://www.company.com&gt; with your web fetch tool.
+3. Open that page with Playwright MCP. If step 2 worked, a bot block here is a warning, not a failure.
+4. Create a small temporary HTML file in this folder and open it with Playwright MCP. If file:// is blocked (the default), serve it on localhost instead. Then stop any server and delete the file.
+5. Start two independent review subagents, each asked only to reply &quot;ready&quot;, and report whether both replied.
+Report each step as passed, warning or failed.
 </code></pre><button class="copy-button" type="button" hidden>Copy</button></div>
-<p><strong>Ready to start when:</strong> both skills load, research works, the MCP browser opens both web
-and local HTML, and you know which review capabilities are available.</p>
+<p>Approve the fetch, file, browser and local-server requests when asked; it takes about a minute. Read the
+report: the session finishing does not mean the checks passed.</p>
+<p><strong>Ready to start when:</strong> steps 1, 2 and 4 passed; step 3 passed or warning; and, for the
+showcase, step 5 passed.</p>
 <p>Two independent reviewers are required for the unattended showcase path. Ideation permits
 its documented, disclosed self-review fallback when reviewers are unavailable, but that
 does not silently satisfy the showcase's independent-review requirement.</p>
@@ -578,8 +585,9 @@ Saying "autopilot" in a prompt is not a substitute for configuring the mode.
 Check permissions in your interface before an unattended run. In CLI, manual approval
 in autopilot denies requests needing approval rather than stopping to ask. Use the
 interactive guided route if an unattended run cannot be safely authorized.</p>
-<p><strong>Using the App?</strong> Keep the session in your chosen local repository, not a new working
-tree or cloud sandbox. Paste the same prompt below into the project's agent session.</p>
+<p><strong>Using the App?</strong> Keep the session on <strong>Environment: This computer</strong> and <strong>Workspace:
+Current checkout</strong> of your chosen folder, not a new worktree or Cloud. Paste the same prompt
+below into that session.</p>
 <div class="prompt-block"><span class="snippet-label">Paste into Copilot</span><pre><code class="language-text">Run on autopilot: use the ait-idea skill to find 2 business use cases for
 &lt;Company&gt; from &lt;https://www.company.com&gt;. Once ideation is READY, use the
 ait-product-showcase skill to build an executive showcase from use case 01
@@ -592,6 +600,10 @@ a NOT READY discovery must not be treated as an approved build input.</p>
 <p><strong>Your job while it runs:</strong> open the one-pagers and brief as they appear, understand the
 problem, and note what would make the pitch compelling. Do not edit files being generated.
 A file appearing on disk does not mean it has passed review.</p>
+<p><strong>How long it takes:</strong> in our rehearsal, discovery took about 8.5 minutes; discovery plus the
+build took about 28 minutes and still had not finished its final handoff, so allow longer.
+The fast track means fewer prompts, not a fixed duration. Judge
+progress by the final READY/BLOCKED report, not by files appearing or the session ending.</p>
 <h2 id="run-guided-route">Guided route</h2>
 <h3 id="run-1-discover-two-opportunities">1. Discover two opportunities</h3>
 <div class="prompt-block"><span class="snippet-label">Paste into Copilot</span><pre><code class="language-text">Use the ait-idea skill to find 2 business use cases for &lt;Company&gt;
@@ -753,7 +765,7 @@ Do not bypass policy, fabricate evidence, or silently substitute tooling to fini
 </tr>
 <tr>
 <td>App outputs are not in the selected folder</td>
-<td>Check the session's execution location. A working tree or cloud sandbox has a different workspace; use the local repository route in prerequisites for the documented paths.</td>
+<td>A new worktree or Cloud session writes somewhere else. Set <strong>Environment: This computer</strong> and <strong>Workspace: Current checkout</strong> (see <a href="#setup-4-connect-your-workspace-and-start-a-session">prerequisites</a>).</td>
 </tr>
 <tr>
 <td>A skill is missing</td>
@@ -773,7 +785,7 @@ Do not bypass policy, fabricate evidence, or silently substitute tooling to fini
 </tr>
 <tr>
 <td>Web page opens but local HTML does not</td>
-<td>Check the MCP server's local-file access options, tool permissions and path restrictions; see the configuration reference below. Retry the temporary-file smoke test.</td>
+<td>Normal: Playwright MCP blocks <code>file://</code> by default. Approve Copilot&#39;s request to serve the page on localhost and rerun the setup check; no MCP configuration change is needed.</td>
 </tr>
 <tr>
 <td>Browser verification cannot run</td>
