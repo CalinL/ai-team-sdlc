@@ -223,7 +223,8 @@ no silent fallback to default mode. Unknown keys only produce a warning. (An omi
   (`classes: { R: [...], D: [...] }`) also lets a **class-D** receipt meet a delegable gate: one with new or
   changed conditions, accepted by the host's recorder after the host's own checks (a stop check of S1 to S11
   all `no`, and an independent critic panel the host verifies). The team checks the receipt's fields only;
-  the host's path check is what verifies the panel. A first acceptance is still yours.
+  the host's path check is what verifies the panel. A first acceptance (the first time a feature's gate 2 is
+  accepted) is still yours, whatever the class.
 - **`path-check`** runs after every task: it fails if the task changed anything under `frozen`,
   `protected` or `decisions.dir` (adding a new `Proposed` decision record is the one exception), and
   it also runs your `path_check` command when set. It also fails if the task changed the brief, the

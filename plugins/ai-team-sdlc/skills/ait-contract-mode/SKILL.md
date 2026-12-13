@@ -175,8 +175,8 @@ Task kinds, in this order (each task records its `kind` in `state.json`):
       `verdict: conforms`, `new_conditions: none`, `guarded_changes: none` and `t3_escalation: none`, and a
       `card_digest` equal to its `digest` (the architecture owner's check of that exact card);
     - **class D, a delegated decision** (1.3.0; only when the delegation file's `classes.D` matches the path):
-      its front matter has `card_digest` equal to its `digest`, `review_files`, a `review_digest` of at least 7
-      hex characters and `lineage`; its body holds a **stop check** answering S1 to S11 each exactly once, every
+      its front matter has `card_digest` equal to its `digest`, `review_files`, the **full** `review_digest`
+      (64 hex characters for the files' manifest, or the 40-hex blob id for one file) and `lineage`; its body holds a **stop check** answering S1 to S11 each exactly once, every
       answer `no`. New or changed conditions are allowed. The team can't verify the critic panel behind it: the
       host's path check does that before the record lands, so a class-D receipt in the repo is the host's
       responsibility, and the team only checks the fields above;

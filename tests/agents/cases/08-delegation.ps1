@@ -48,7 +48,7 @@ function New-Files([hashtable]$Over = @{}) {
 
 $delegationD = "id: DLG-2`nstatus: active`naccepted_by: owner, `"go`"`naccepted_at: 2026-12-13`ndelegate: ma-software-factory`nclasses:`n  R: [delivery/conformance/*.md]`n  D: [delivery/conformance/*.md]`n"
 $stopNo = "## Stop check`n" + (-join (1..11 | ForEach-Object { "- S${_}: no - evidence`n" }))
-function New-ReceiptD([string]$Stop = $stopNo, [string]$Extra = "review_files: delivery/conformance/001-notes.md specs/features/001-notes/001-notes.md`nreview_digest: abc1234def`nlineage: claude`n") {
+function New-ReceiptD([string]$Stop = $stopNo, [string]$Extra = "review_files: delivery/conformance/001-notes.md specs/features/001-notes/001-notes.md`nreview_digest: 3f9a2c71e0b4d58a6c1e9f20b7d3a4c5e8f1029b3c6d7e8f9a0b1c2d3e4f5a6b`nlineage: claude`n") {
   "---`nstatus: accepted`naccepted_by: `"ma-software-factory (delegated, DLG-2): class D`"`naccepted_at: 2026-12-13`nartifact: specs/features/001-notes/001-notes.md`ndigest: $cardDigest`ncard_digest: $cardDigest`n$Extra---`n`nConforms with conditions C1, C2 (new).`n`n$Stop"
 }
 function New-ApprovalsD { (New-Approvals $delegationD).Replace('DLG-1', 'DLG-2') }

@@ -114,7 +114,7 @@ artifact: specs/features/002-x/002-x.md
 digest: <sha256>
 card_digest: <sha256, the same as digest>
 review_files: delivery/conformance/002-x.md specs/features/002-x/002-x.md
-review_digest: <at least 7 hex characters>
+review_digest: <the full digest: 64 hex for the manifest of review_files, or the 40-hex blob id for one file>
 lineage: <the model families that wrote the reviewed files>
 ---
 
