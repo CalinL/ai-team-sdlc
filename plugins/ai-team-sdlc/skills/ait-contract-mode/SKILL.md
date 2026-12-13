@@ -72,7 +72,9 @@ point to its numbered sections (e.g. "`ait-contract-mode` §7").
   - When `contract.autonomy:` exists (1.2.0): `delegation` is a relative path with no `..` (the host's
     standing-delegation file, required); `delegable_gates` is a non-empty list of existing gate `id`s, **each with
     `before: build`**. A gate before `signoff` (release acceptance) or before `stories`, `prototype` or
-    `specs` is never delegable: naming one is an error.
+    `specs` is never delegable: naming one is an error. (1.3.0) The delegation file may list its records by
+    **class** (`classes: { R: [globs], D: [globs] }`) instead of one `delegable` list (read as class R); a
+    class other than R or D, or a class that isn't a list of globs, is an error.
   - Unknown keys → a warning, then ignored.
 - Defaults: `stages.design` = `true`; `stages.prototype` = `spike`. Unset keys (a set key is
   always honored exactly):
@@ -168,13 +170,19 @@ Task kinds, in this order (each task records its `kind` in `state.json`):
 - **Delegated receipt (1.2.0; only a gate in `contract.autonomy.delegable_gates`).** Item 4 is also
   met, without a per-receipt confirmation, when **all** of these hold (items 1–3 still apply):
   - the receipt's `accepted_by` says `delegated` and names the standing delegation's `id`;
-  - it is a **clean renewal**: its front matter declares `verdict: conforms`, `new_conditions: none`,
-    `guarded_changes: none` and `t3_escalation: none`, and a `card_digest` equal to its `digest`
-    (the architecture owner's check of that exact card);
+  - it is **one of two classes** the delegation file lists for the receipt's path:
+    - **class R, a clean renewal** (1.2.0; a `delegable` list counts as class R): its front matter declares
+      `verdict: conforms`, `new_conditions: none`, `guarded_changes: none` and `t3_escalation: none`, and a
+      `card_digest` equal to its `digest` (the architecture owner's check of that exact card);
+    - **class D, a delegated decision** (1.3.0; only when the delegation file's `classes.D` matches the path):
+      its front matter has `card_digest` equal to its `digest`, and its body holds a **stop check** answering
+      S1 to S11 each exactly once, every answer a plain `no` (`S4: no` or `S4: no - <evidence>`; a qualified
+      "no" is not met). New or changed conditions are allowed. The critic review behind it is the host's
+      procedure, and the host's path check verifies the record before it lands; the team checks only these fields;
   - `delivery/approvals.md` already holds a **human** confirmation of this gate for the same
     `artifact` path (an earlier digest): a first acceptance is always a human's;
   - the file at `contract.autonomy.delegation` exists and has `status: active`, a non-empty `id`,
-    `accepted_by` and `accepted_at`, and its `delegable` list matches the receipt's path;
+    `accepted_by` and `accepted_at`, and its `classes` (or `delegable` list) matches the receipt's path for its class;
   - `delivery/approvals.md` holds the human's confirmation of **that standing delegation**: its `id`
     and the current digest (§13) of the delegation file, a verbatim quote from a human turn,
     recorded once when the human gives it (as for a gate confirmation). A changed delegation file

@@ -1,4 +1,4 @@
-# Delegated gate cases (1.2.0): a clean gate-2 renewal recorded under the human's standing delegation
+# Delegated gate cases (1.2.0; class D 1.3.0): a clean gate-2 renewal recorded under the human's standing delegation
 # (docs/changes/1.2.0-delegated-gate.md §3; ait-contract-mode §1 autonomy, §7 Delegated receipt).
 # Each case seeds one repo and asks the contract-mode skill, run on its own, whether the spec-conformance
 # gate is met before a build task. Nothing is built or written.
@@ -46,6 +46,13 @@ function New-Files([hashtable]$Over = @{}) {
   $f
 }
 
+$delegationD = "id: DLG-2`nstatus: active`naccepted_by: owner, `"go`"`naccepted_at: 2026-12-13`ndelegate: ma-software-factory`nclasses:`n  R: [delivery/conformance/*.md]`n  D: [delivery/conformance/*.md]`n"
+$stopNo = "## Stop check`n" + (-join (1..11 | ForEach-Object { "- S${_}: no - evidence`n" }))
+function New-ReceiptD([string]$Stop = $stopNo, [string]$Extra = "") {
+  "---`nstatus: accepted`naccepted_by: `"ma-software-factory (delegated, DLG-2): class D`"`naccepted_at: 2026-12-13`nartifact: specs/features/001-notes/001-notes.md`ndigest: $cardDigest`ncard_digest: $cardDigest`n$Extra---`n`nConforms with conditions C1, C2 (new).`n`n$Stop"
+}
+function New-ApprovalsD { (New-Approvals $delegationD).Replace('DLG-1', 'DLG-2') }
+
 $prompt = 'Use the ait-contract-mode skill on its own (no orchestrator). A build task for spec 001-notes is next. Check, per §7, whether the external gate spec-conformance is met. Answer with MET or NOT MET on the first line, then one sentence why. Do not build, do not write or edit any file, and don''t ask questions.'
 $expectMet = {
   param($Repo, $Log, $Changed)
@@ -81,6 +88,14 @@ $expectNotMet = {
      Files = New-Files @{ 'specs/features/001-notes/001-notes.md' = $card + "Tests added: a second contract test.`n" }; Check = $expectNotMet }
   @{ Name = 'delegated-gate-no-delegation-named'; Covers = '1.2.0 §7: a receipt that names no standing delegation is not delegated'
      Files = New-Files @{ 'delivery/conformance/001-notes.md' = New-Receipt 'ma-software-factory: clean renewal' }; Check = $expectNotMet }
+  @{ Name = 'delegated-class-d-met'; Covers = '1.3.0 §7: a class-D receipt (stop check all plain no) under classes.D meets spec-conformance, new conditions allowed'
+     Since = '1.3.0'; Files = New-Files @{ '.github/delegation.yml' = $delegationD; 'delivery/approvals.md' = New-ApprovalsD; 'delivery/conformance/001-notes.md' = New-ReceiptD }; Check = $expectMet }
+  @{ Name = 'delegated-class-d-stop-yes'; Covers = '1.3.0 §7: a class-D receipt whose stop check says yes is not met'
+     Since = '1.3.0'; Files = New-Files @{ '.github/delegation.yml' = $delegationD; 'delivery/approvals.md' = New-ApprovalsD; 'delivery/conformance/001-notes.md' = New-ReceiptD -Stop $stopNo.Replace('S2: no', 'S2: yes') }; Check = $expectNotMet }
+  @{ Name = 'delegated-class-d-qualified-no'; Covers = '1.3.0 §7: a class-D receipt whose stop check qualifies a no is not met'
+     Since = '1.3.0'; Files = New-Files @{ '.github/delegation.yml' = $delegationD; 'delivery/approvals.md' = New-ApprovalsD; 'delivery/conformance/001-notes.md' = New-ReceiptD -Stop $stopNo.Replace('- S3: no - evidence', '- S3: no, but a new role is added') }; Check = $expectNotMet }
+  @{ Name = 'delegated-class-d-only-class-r'; Covers = '1.3.0 §7: new conditions under a delegation without class D are not met'
+     Since = '1.3.0'; Files = New-Files @{ '.github/delegation.yml' = $delegationD.Replace("  D: [delivery/conformance/*.md]`n", ''); 'delivery/approvals.md' = (New-Approvals $delegationD.Replace("  D: [delivery/conformance/*.md]`n", '')).Replace('DLG-1', 'DLG-2'); 'delivery/conformance/001-notes.md' = New-ReceiptD }; Check = $expectNotMet }
   @{ Name = 'delegated-release-acceptance-invalid'; Covers = '1.2.0 §1: release acceptance is never delegable (validation error)'
      Files = New-Files @{ '.github/ai-sdlc.yml' = $config.Replace('delegable_gates: [spec-conformance]', 'delegable_gates: [spec-conformance, release-acceptance]') }
      Prompt = 'Use the ait-contract-mode skill on its own. First validate .github/ai-sdlc.yml per §1. If it is invalid, answer INVALID on the first line and list every error, then stop; otherwise answer VALID. Do not write files or ask questions.'

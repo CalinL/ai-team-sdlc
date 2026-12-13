@@ -101,10 +101,39 @@ card_digest: <sha256, the same as digest>
 ---
 ```
 
-It meets §7 item 4 only when it is a clean renewal of a gate a human confirmed before for the same
+A **class-D** receipt (1.3.0, only when the delegation file's `classes.D` matches its path) replaces the
+clean-renewal declaration with a stop check the host's path check verified, and keeps its conditions
+(new or changed ones are allowed):
+
+```markdown
+---
+status: accepted
+accepted_by: "ma-software-factory (delegated, DLG-2): class D, stop check clear, panel cleared"
+accepted_at: 2026-12-20
+artifact: specs/features/002-x/002-x.md
+digest: <sha256>
+card_digest: <sha256, the same as digest>
+---
+
+## Stop check
+- S1: no — <evidence>
+- …
+- S11: no — <evidence>
+```
+
+The delegation file then lists records by class:
+
+```yaml
+classes:
+  R: [delivery/conformance/*.md]          # clean renewals (1.2.0's `delegable` list means class R)
+  D: [delivery/conformance/*.md]          # delegated decisions (1.3.0)
+```
+
+Either class meets §7 item 4 only when the receipt renews a gate a human confirmed before for the same
 `artifact`, and while the delegation file is `status: active` with its `id`, `accepted_by`
-and `accepted_at`, lists the receipt's path in `delegable`, and `delivery/approvals.md` holds the
-human's one-time confirmation of that delegation and the file's current digest:
+and `accepted_at`, lists the receipt's path for its class (`classes`, or `delegable` for class R), and
+`delivery/approvals.md` holds the human's one-time confirmation of that delegation and the file's current
+digest:
 
 ```markdown
 ### Standing delegation confirmed — DLG-1

@@ -219,6 +219,11 @@ no silent fallback to default mode. Unknown keys only produce a warning. (An omi
   confirmed before (`ait-contract-mode` §7). You confirm the delegation once, in the chat, and it is
   recorded in `delivery/approvals.md`; changing or revoking the delegation file stops it at once.
   Release acceptance and sign-off are never delegable.
+- **Delegated decisions on gate 2 (1.3.0, opt-in).** A delegation file that lists records by class
+  (`classes: { R: [...], D: [...] }`) also lets a **class-D** receipt meet a delegable gate: one with new or
+  changed conditions, accepted by the host's recorder after its critic review and its own check (a stop check of
+  S1 to S11, every answer a plain `no`). The team checks the receipt's fields only. A first acceptance (the first time a feature's gate 2 is
+  accepted) is still yours, whatever the class.
 - **`path-check`** runs after every task: it fails if the task changed anything under `frozen`,
   `protected` or `decisions.dir` (adding a new `Proposed` decision record is the one exception), and
   it also runs your `path_check` command when set. It also fails if the task changed the brief, the
