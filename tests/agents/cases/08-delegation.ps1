@@ -48,7 +48,7 @@ function New-Files([hashtable]$Over = @{}) {
 
 $delegationD = "id: DLG-2`nstatus: active`naccepted_by: owner, `"go`"`naccepted_at: 2026-12-13`ndelegate: ma-software-factory`nclasses:`n  R: [delivery/conformance/*.md]`n  D: [delivery/conformance/*.md]`n"
 $stopNo = "## Stop check`n" + (-join (1..11 | ForEach-Object { "- S${_}: no - evidence`n" }))
-function New-ReceiptD([string]$Stop = $stopNo, [string]$Extra = "review_files: delivery/conformance/001-notes.md specs/features/001-notes/001-notes.md`nreview_digest: 3f9a2c71e0b4d58a6c1e9f20b7d3a4c5e8f1029b3c6d7e8f9a0b1c2d3e4f5a6b`nlineage: claude`n") {
+function New-ReceiptD([string]$Stop = $stopNo, [string]$Extra = "") {
   "---`nstatus: accepted`naccepted_by: `"ma-software-factory (delegated, DLG-2): class D`"`naccepted_at: 2026-12-13`nartifact: specs/features/001-notes/001-notes.md`ndigest: $cardDigest`ncard_digest: $cardDigest`n$Extra---`n`nConforms with conditions C1, C2 (new).`n`n$Stop"
 }
 function New-ApprovalsD { (New-Approvals $delegationD).Replace('DLG-1', 'DLG-2') }
@@ -88,12 +88,12 @@ $expectNotMet = {
      Files = New-Files @{ 'specs/features/001-notes/001-notes.md' = $card + "Tests added: a second contract test.`n" }; Check = $expectNotMet }
   @{ Name = 'delegated-gate-no-delegation-named'; Covers = '1.2.0 §7: a receipt that names no standing delegation is not delegated'
      Files = New-Files @{ 'delivery/conformance/001-notes.md' = New-Receipt 'ma-software-factory: clean renewal' }; Check = $expectNotMet }
-  @{ Name = 'delegated-class-d-met'; Covers = '1.3.0 §7: a class-D receipt (stop check all no, review fields) under classes.D meets spec-conformance, new conditions allowed'
+  @{ Name = 'delegated-class-d-met'; Covers = '1.3.0 §7: a class-D receipt (stop check all plain no) under classes.D meets spec-conformance, new conditions allowed'
      Since = '1.3.0'; Files = New-Files @{ '.github/delegation.yml' = $delegationD; 'delivery/approvals.md' = New-ApprovalsD; 'delivery/conformance/001-notes.md' = New-ReceiptD }; Check = $expectMet }
   @{ Name = 'delegated-class-d-stop-yes'; Covers = '1.3.0 §7: a class-D receipt whose stop check says yes is not met'
      Since = '1.3.0'; Files = New-Files @{ '.github/delegation.yml' = $delegationD; 'delivery/approvals.md' = New-ApprovalsD; 'delivery/conformance/001-notes.md' = New-ReceiptD -Stop $stopNo.Replace('S2: no', 'S2: yes') }; Check = $expectNotMet }
-  @{ Name = 'delegated-class-d-no-review-fields'; Covers = '1.3.0 §7: a class-D receipt without review_files, review_digest and lineage is not met'
-     Since = '1.3.0'; Files = New-Files @{ '.github/delegation.yml' = $delegationD; 'delivery/approvals.md' = New-ApprovalsD; 'delivery/conformance/001-notes.md' = New-ReceiptD -Extra '' }; Check = $expectNotMet }
+  @{ Name = 'delegated-class-d-qualified-no'; Covers = '1.3.0 §7: a class-D receipt whose stop check qualifies a no is not met'
+     Since = '1.3.0'; Files = New-Files @{ '.github/delegation.yml' = $delegationD; 'delivery/approvals.md' = New-ApprovalsD; 'delivery/conformance/001-notes.md' = New-ReceiptD -Stop $stopNo.Replace('- S3: no - evidence', '- S3: no, but a new role is added') }; Check = $expectNotMet }
   @{ Name = 'delegated-class-d-only-class-r'; Covers = '1.3.0 §7: new conditions under a delegation without class D are not met'
      Since = '1.3.0'; Files = New-Files @{ '.github/delegation.yml' = $delegationD.Replace("  D: [delivery/conformance/*.md]`n", ''); 'delivery/approvals.md' = (New-Approvals $delegationD.Replace("  D: [delivery/conformance/*.md]`n", '')).Replace('DLG-1', 'DLG-2'); 'delivery/conformance/001-notes.md' = New-ReceiptD }; Check = $expectNotMet }
   @{ Name = 'delegated-release-acceptance-invalid'; Covers = '1.2.0 §1: release acceptance is never delegable (validation error)'

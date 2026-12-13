@@ -221,9 +221,8 @@ no silent fallback to default mode. Unknown keys only produce a warning. (An omi
   Release acceptance and sign-off are never delegable.
 - **Delegated decisions on gate 2 (1.3.0, opt-in).** A delegation file that lists records by class
   (`classes: { R: [...], D: [...] }`) also lets a **class-D** receipt meet a delegable gate: one with new or
-  changed conditions, accepted by the host's recorder after the host's own checks (a stop check of S1 to S11
-  all `no`, and an independent critic panel the host verifies). The team checks the receipt's fields only;
-  the host's path check is what verifies the panel. A first acceptance (the first time a feature's gate 2 is
+  changed conditions, accepted by the host's recorder after its critic review and its own check (a stop check of
+  S1 to S11, every answer a plain `no`). The team checks the receipt's fields only. A first acceptance (the first time a feature's gate 2 is
   accepted) is still yours, whatever the class.
 - **`path-check`** runs after every task: it fails if the task changed anything under `frozen`,
   `protected` or `decisions.dir` (adding a new `Proposed` decision record is the one exception), and

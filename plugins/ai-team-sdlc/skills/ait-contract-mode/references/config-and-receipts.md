@@ -102,7 +102,7 @@ card_digest: <sha256, the same as digest>
 ```
 
 A **class-D** receipt (1.3.0, only when the delegation file's `classes.D` matches its path) replaces the
-clean-renewal declaration with the review fields the host's path check verified, and keeps its conditions
+clean-renewal declaration with a stop check the host's path check verified, and keeps its conditions
 (new or changed ones are allowed):
 
 ```markdown
@@ -113,9 +113,6 @@ accepted_at: 2026-12-20
 artifact: specs/features/002-x/002-x.md
 digest: <sha256>
 card_digest: <sha256, the same as digest>
-review_files: delivery/conformance/002-x.md specs/features/002-x/002-x.md
-review_digest: <the full digest: 64 hex for the manifest of review_files, or the 40-hex blob id for one file>
-lineage: <the model families that wrote the reviewed files>
 ---
 
 ## Stop check
