@@ -469,4 +469,5 @@ tests/
 ---
 
 *Phases 1–2 (research + design) are captured above. Phase 4 (scaffold) is **built** — the file
-tree above exists under `plugins/ai-team-sdlc/` with `AGENTS.md` and `docs/ai-sdlc-usage.md`.*
+tree above is the repository as shipped: the plugin under `plugins/ai-team-sdlc/`, with the marketplace
+registration, `AGENTS.md`, `docs/` and `tests/` beside it.*
