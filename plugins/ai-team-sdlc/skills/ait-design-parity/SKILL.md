@@ -59,7 +59,7 @@ or adjust `data` / `data_not`.
 | personas / roles | no | Who sees what. Default: one persona. Each persona needs a way to open both sides as that persona. |
 | themes, viewports | no | Default: light and dark; 1280×800 (add the presentation viewport, e.g. 1920×1080, and a phone width when they matter). |
 | departures register | no | Differences already accepted by an owner (decision records). Created if absent. |
-| mode | no | `review` (report only, default) or `fix` (dispatch the fix loop, below). |
+| mode | no | `review` (report only, default) or `fix` (plan the fix loop and return lane briefs for the orchestrator or caller to dispatch, below). |
 | tracking path | no | `.copilot-tracking/<run-id>/` when running under the orchestrator. |
 
 ## The engine
@@ -182,8 +182,8 @@ agree. Walk the actual demo path yourself at the presentation viewport before ca
 
 ## Gate `design-parity`
 Passes when the engine's verdict is **PASS** on one clean commit: every expected cell has complete,
-current evidence; every control is paired; every click matches or its difference is classified (a),
-(b) or confirmed no-effect; no text change, new contrast failure or new console error is left open;
+current evidence; every UI control is paired; every click matches or its difference is classified (a),
+(b), confirmed no-effect or checked by hand; no UI-copy, structure or style difference, new contrast failure or new console error is left open (data text never counts);
 and the structured visual review of that evidence covers every cell and passes. Anything open fails the gate.
 
 ## Guardrails

@@ -1,7 +1,7 @@
 ---
 # Created by Calin Lupas with AI assistance. Credits: the repository's README.md (Authors and credits) and NOTICE.
 name: ait-design-reviewer
-description: 'Design quality reviewer for the AI‑SDLC system. Use when an approved prototype is the UI spec and the built product must match it: proves page by page, persona by persona, in light and dark, that every screen, clickable and action matches; classifies every difference; and, in fix mode, drives frontend and backend lanes until the design-parity gate passes.'
+description: 'Design quality reviewer for the AI‑SDLC system. Use when an approved prototype is the UI spec and the built product must match it: proves page by page, persona by persona, in light and dark, that the built UI matches the prototype''s look and feel and behaviour (structure, styles, UI copy, what each click does; real data wins over mock data); classifies every difference; and, in fix mode, returns lane briefs the orchestrator dispatches to frontend and backend specialists until the design-parity gate passes.'
 include-custom-instructions: true
 tools: ['edit', 'search', 'shell', 'skill']
 handoffs:

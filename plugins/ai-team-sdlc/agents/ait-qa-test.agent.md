@@ -5,6 +5,10 @@ description: 'QA and validation persona for the AI‑SDLC system. Use for test p
 include-custom-instructions: true
 tools: ['edit', 'search', 'shell', 'skill']
 handoffs:
+  - label: 'Prove design parity'
+    agent: ait-design-reviewer
+    prompt: 'The UI work has an approved prototype as its UI spec: prove the built UI matches its look and feel and behaviour (gate design-parity).'
+    send: false
   - label: 'Review validated change'
     agent: ait-code-reviewer
     prompt: 'Review the tested change and QA evidence for blocking correctness, maintainability, and risk issues.'

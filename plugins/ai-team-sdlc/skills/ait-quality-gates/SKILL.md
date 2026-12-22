@@ -32,7 +32,7 @@ Phase gates (plan/deploy tasks, and the UI test task that checks parity):
 |----|-------|----------|
 | `design-review` | plan | UX flows/wireframes/tokens/design direction complete & acceptance‑ready (UI work only) |
 | `prototype-review` | plan | clickable prototype built & verified — flows work, no console errors, responsive, a11y smoke passes; stakeholder‑validatable (UI work only) |
-| `design-parity` | test | the parity engine's verdict is PASS on one clean commit: every expected persona × page × theme cell evidenced, every click's outcome matches or is classified, no text change, new contrast failure or new console error left open, side‑by‑sides reviewed in every theme (run via the `ait-design-parity` skill, whose engine ships with the plugin; UI work with an approved prototype only) |
+| `design-parity` | test | the parity engine's verdict is PASS on one clean commit: every expected persona × page × theme cell evidenced, every click's outcome matches or is classified, no UI-copy, structure or style difference, new contrast failure or new console error left open (look and feel, not content: the product's real data never counts), and a structured visual review of every cell bound to its screenshots (run via the `ait-design-parity` skill, whose engine ships with the plugin; UI work with an approved prototype only) |
 | `spec-review` | plan | PRD **and** architecture/API/data model complete & internally consistent (PRD acceptance criteria validated here; no separate PRD gate) |
 | `pre-deploy` | deploy | release plan + rollback plan ready; sign‑off = approved |
 | `smoke` | deploy | post‑deploy smoke checks pass |

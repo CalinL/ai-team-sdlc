@@ -79,7 +79,7 @@ copilot -p "Use the ait-init skill to set up this repo"
 ## Why it wins
 
 - **One team, idea to production.** A single orchestrator drives ideation, prototyping, specs, build, test, sign-off, and deploy — no hand-offs lost between tools.
-- **Quality gates on every task.** AI-authored code passes the *same* build, lint, unit, acceptance, critic-review, and security gates as human code. A task is `DONE` only when every required gate passes.
+- **Quality gates on every task.** AI-authored code passes the *same* build, lint, unit, acceptance, critic-review, and security gates as human code, and UI work built from an approved prototype passes `design-parity`. A task is `DONE` only when every required gate passes.
 - **Resumable by design.** Runs persist canonical state, skip finished work, recover from crashes, and never redo what's done — so long jobs survive interruptions.
 - **One human governance sign-off.** Product Owner, Security, and Tech Lead approve before deploy; agents never self-approve. Control without micromanaging.
 - **Portable.** Install once; it works across VS Code Copilot and the Copilot CLI, in any repo, with zero in-repo duplication.

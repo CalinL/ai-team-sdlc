@@ -36,7 +36,7 @@ YAML or JSON, committed beside the proof (the classification must be rerunnable)
   personas: [editor]         # optional
   match: "only in implementation: Reject|click 'Reject'"   # regex on the difference text
   reason: "Kept by decision 012: the requirement needs a reject path"
-  record: docs/decisions/012-reject-kept.md   # required for departure and manual: an existing file
+  record: architecture/adr/012-reject-kept.md   # required for departure and manual: an existing file
 ```
 `id`, `kind`, `match` and `reason` are required; an entry that fails validation is listed as open
 and ignored. A kind closes only what it honestly can: `no-effect` only a click with no observable

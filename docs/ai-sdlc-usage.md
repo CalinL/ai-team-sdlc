@@ -22,7 +22,7 @@ with the `ait-conventions` skill as the shared contract.
 | `/product-review` | `ait-review-critic` | Code Reviewer / Critic | Review implemented changes for blocking issues before completion. |
 | `/product-security` | `ait-security` | Security / RAI | Run security, secrets, SAST, dependency/SCA, and RAI validation. |
 | `/product-qa` | `ait-qa-validation` | QA / Test | Verify acceptance criteria and produce test evidence. |
-| `/product-parity` | `ait-design-parity` | Design Reviewer | Prove the built UI matches the approved prototype (every page, click, persona and theme), classify every difference, and in fix mode drive the gaps to closure (gate `design-parity`). |
+| `/product-parity` | `ait-design-parity` | Design Reviewer | Prove the built UI matches the approved prototype's look and feel and behaviour (every page, persona and theme; real data wins over mock data), classify every difference, and in fix mode return lane briefs the orchestrator dispatches (gate `design-parity`). |
 | `/product-deploy` | `ait-deploy` | DevOps | Prepare or execute deployment after mandatory human sign-off. |
 | `/product-run` | `ait-sdlc-orchestrate` | Orchestrator + Scribe | Run or resume the full Plan → Build → Test → Sign-off → Deploy lifecycle. |
 
@@ -198,7 +198,7 @@ no silent fallback to default mode. Unknown keys only produce a warning. (An omi
 | 2. Design (optional) | Only when `stages.design` is true (the default) and the work has UI. | Design direction |
 | 3. Prototype (UI work) | With `ui-spec`, the prototype defines canonical `data-testid` attributes and, once accepted, is kept as the UI specification (never shipped). | `paths.prototype` |
 | 4. Specs | The Architect writes implementation specs against the stories and the accepted prototype; it does not dispatch other agents. | `paths.specs` |
-| 5. Build / Test | Implementation reuses the prototype's selectors; QA re-runs those flows against the build. | Code, tests, `paths.results` |
+| 5. Build / Test | Implementation reuses the prototype's selectors; QA re-runs those flows against the build; the Design Reviewer proves the whole UI matches the prototype (gate `design-parity`). | Code, tests, the design-parity proof, `paths.results` |
 | 6. Sign-off | The usual three-approver human sign-off, plus `release-acceptance` when configured. | `delivery/approvals.md` sign-off record |
 | 7. Deploy | Unchanged: ships the approved artifact only. | Release evidence |
 
