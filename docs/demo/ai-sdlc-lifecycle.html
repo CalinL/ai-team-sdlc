@@ -389,7 +389,7 @@
           <div class="exec-phase" style="--accent: var(--test)">
             <div class="ph-h">&#9989; Test <span class="ph-tag">test</span></div>
             <div class="ph-k">&#129302; AI agents</div>
-            <div class="ph-list"><div class="row">&#129514; QA</div><div class="row">&#128270; Code Critic</div><div class="row">&#128737;&#65039; Security / RAI</div></div>
+            <div class="ph-list"><div class="row">&#129514; QA</div><div class="row">&#127919; Design Reviewer</div><div class="row">&#128270; Code Critic</div><div class="row">&#128737;&#65039; Security / RAI</div></div>
             <div class="ph-k">&#128101; Humans</div>
             <div class="ph-list"><div class="row">QA Lead &#183; Tech Lead &#183; Security Team</div></div>
           </div>
@@ -461,7 +461,7 @@
 
     <div class="stat-row stat-band">
       <div class="stat"><div class="n">9</div><div class="l">lifecycle stages, idea &#8594; deploy</div></div>
-      <div class="stat"><div class="n">11</div><div class="l">specialist AI agent personas + skill-based roles</div></div>
+      <div class="stat"><div class="n">12</div><div class="l">specialist AI agent personas + skill-based roles</div></div>
       <div class="stat"><div class="n">1</div><div class="l">human governance sign-off</div></div>
       <div class="stat"><div class="n">100%</div><div class="l">tracked &amp; resumable on failure</div></div>
     </div>
@@ -525,6 +525,7 @@
           <tr><td class="agent-nm"><span class="ico">&#128187;</span>Backend Dev</td><td class="desc-2">Builds services, APIs, and data layers with tests, against the spec.</td><td class="use">Implement server-side logic and integrations.</td><td><code class="cmd">/product-implement</code></td></tr>
           <tr><td class="agent-nm"><span class="ico">&#128421;&#65039;</span>Frontend Dev</td><td class="desc-2">Builds the user interface, client state, and accessibility, with tests.</td><td class="use">Implement the customer-facing interface.</td><td><code class="cmd">/product-implement</code></td></tr>
           <tr><td class="agent-nm"><span class="ico">&#129514;</span>QA / Test</td><td class="desc-2">Validates the work against acceptance criteria and produces test evidence.</td><td class="use">Prove the feature actually does what was asked.</td><td><code class="cmd">/product-qa</code></td></tr>
+          <tr><td class="agent-nm"><span class="ico">&#127919;</span>Design Reviewer</td><td class="desc-2">Proves the built UI matches the approved prototype's look and feel and behaviour, page by page, in light and dark; real data wins over mock data.</td><td class="use">Ship what was approved, not an approximation of it.</td><td><code class="cmd">/product-parity</code></td></tr>
           <tr><td class="agent-nm"><span class="ico">&#128270;</span>Code Critic</td><td class="desc-2">Reviews changes for blocking correctness, reliability, and maintainability defects.</td><td class="use">Catch serious issues before anything ships.</td><td><code class="cmd">/product-review</code></td></tr>
           <tr><td class="agent-nm"><span class="ico">&#128737;&#65039;</span>Security / RAI</td><td class="desc-2">Runs secret, SAST, dependency, and responsible-AI checks.</td><td class="use">De-risk security and compliance before sign-off.</td><td><code class="cmd">/product-security</code></td></tr>
           <tr><td class="agent-nm"><span class="ico">&#9881;&#65039;</span>DevOps</td><td class="desc-2">Releases the approved artifact safely with smoke checks and a rollback plan.</td><td class="use">Ship to production after human sign-off.</td><td><code class="cmd">/product-deploy</code></td></tr>
@@ -570,8 +571,8 @@
       ai:["\uD83D\uDCBB Backend Dev AI","\uD83D\uDDA5\uFE0F Frontend Dev AI"], humans:["Software Engineers","Tech Lead"], gate:["build \u00B7 lint \u00B7 unit"] },
     { id:"test", phase:"Test", ico:"\u2705", title:"Test", sub:"Acceptance \u00B7 review \u00B7 security",
       color:"var(--test)",
-      desc:"QA validates against acceptance criteria, the Code Critic hunts blocking defects, and Security/RAI runs SAST, secrets, dependency and responsible-AI checks. Any failure loops straight back to Build.",
-      ai:["\uD83E\uDDEA QA AI","\uD83D\uDD0E Code Critic AI","\uD83D\uDEE1\uFE0F Security / RAI AI"], humans:["QA Lead","Tech Lead","Security Team"], gate:["qa \u00B7 review \u00B7 security"] },
+      desc:"QA validates against acceptance criteria, the Design Reviewer proves the UI matches the approved prototype (look and feel and behaviour), the Code Critic hunts blocking defects, and Security/RAI runs SAST, secrets, dependency and responsible-AI checks. Any failure loops straight back to Build.",
+      ai:["\uD83E\uDDEA QA AI","\uD83C\uDFAF Design Reviewer AI","\uD83D\uDD0E Code Critic AI","\uD83D\uDEE1\uFE0F Security / RAI AI"], humans:["QA Lead","Tech Lead","Security Team"], gate:["qa \u00B7 design-parity \u00B7 review \u00B7 security"] },
     { id:"signoff", phase:"Sign-off", ico:"\uD83D\uDD10", title:"Sign-off", sub:"Human governance gate",
       color:"var(--sign)",
       desc:"Nothing ships on AI's say-so. Product Owner, Security Team, and Tech Lead review and approve, or request changes that loop back to Build. The approval is persisted so a resumed run can prove it.",
@@ -595,6 +596,7 @@
     ["\uD83D\uDCBB","Backend Dev AI","Services, APIs, data, backend tests","var(--build)"],
     ["\uD83D\uDDA5\uFE0F","Frontend Dev AI","UI, state, accessibility, client tests","var(--build)"],
     ["\uD83E\uDDEA","QA / Test AI","Validates acceptance criteria","var(--test)"],
+    ["\uD83C\uDFAF","Design Reviewer AI","UI vs approved prototype: look, feel & behaviour","var(--test)"],
     ["\uD83D\uDD0E","Code Critic AI","Blocking-defect review","var(--test)"],
     ["\uD83D\uDEE1\uFE0F","Security / RAI AI","SAST, secrets, deps, responsible-AI","var(--test)"],
     ["\u2699\uFE0F","DevOps AI","Release, IaC, rollback","var(--deploy)"],

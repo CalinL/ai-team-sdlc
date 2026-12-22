@@ -68,7 +68,7 @@ The prototype remains a throwaway representation of the intended experience. Pro
 must be implemented and verified against the chosen stack; do not promote the HTML demo to
 production.
 
-The broader AI-SDLC includes implementation, QA, code review, security checks and mandatory
+The broader AI-SDLC includes implementation, QA, design parity with the approved prototype, code review, security checks and mandatory
 **Product Owner, Security Team and Tech Lead** sign-off before deployment. Adoption through
 `ait-init`, if wanted, is an explicit configuration decision rather than a prototyping prerequisite.
 

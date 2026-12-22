@@ -1,6 +1,6 @@
 ---
 # Created by Calin Lupas with AI assistance. Credits: the repository's README.md (Authors and credits) and NOTICE.
-description: 'Prove the built product matches the approved prototype using the ait-design-parity skill.'
+description: 'Prove the built product matches the approved prototype''s look and feel and behaviour (real data wins over mock data) using the ait-design-parity skill.'
 agent: ait-design-reviewer
 ---
 
@@ -21,4 +21,8 @@ parity logic here.
 
 Follow the `ait-conventions` skill, including the gate order and handoff contract.
 
-Return the proof's bottom line, the gate result, open differences and the next recommended phase.
+Parity is look and feel and behaviour, not content: the product's real data wins over the prototype's
+mock data.
+
+Return the proof's verdict (PASS, PENDING VISUAL REVIEW or FAIL), the gate result, open differences and
+the next recommended phase; in `fix` mode, the lane briefs for the orchestrator to dispatch.

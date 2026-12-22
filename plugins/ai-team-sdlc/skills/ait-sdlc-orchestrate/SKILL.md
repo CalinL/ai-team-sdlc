@@ -39,7 +39,7 @@ resume.
 ## When NOT to use
 - A single phase in isolation (ideation only, prototype only, review only, etc.) → use the matching
   `ait-product-design` / `ait-product-prototype` / `ait-product-showcase` / `ait-tech-specs` / `ait-implementation` / `ait-qa-validation` /
-  `ait-review-critic` / `ait-security` / `ait-deploy` skill.
+  `ait-design-parity` / `ait-review-critic` / `ait-security` / `ait-deploy` skill.
   This is for choosing a skill when you are invoked. Once you are the orchestrator, a one-stage
   request stays yours: plan it as that stage's task and dispatch it to its owner (step 1); never
   apply the phase skill yourself.

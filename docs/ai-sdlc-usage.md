@@ -108,11 +108,15 @@ Use the smallest command that covers the change first; escalate only when needed
 is reported as skipped, not invented.
 
 When an approved prototype is the UI spec, the UI's test task also carries **`design-parity`**
-(`ait-design-parity`): every prototype page paired with its implementation, every clickable's outcome
-compared on both sides, contrast audited per theme, for every persona, with each difference classified
-as an accepted departure, run data or a defect. It fails while any difference is open. The engine
-(`skills/ait-design-parity/scripts/parity.py`) takes one config describing both sides and writes the
-proof to `delivery/results/`.
+(`ait-design-parity`, agent `ait-design-reviewer`): the built UI must match the prototype's **look and
+feel and behaviour**, not its content. Every prototype page is paired with its implementation, every
+clickable's outcome compared on both sides, the structure, UI copy and computed styles compared, and
+contrast audited per theme, for every persona. The product's real data wins over the prototype's mock
+data: text in rows, lists and cards, numbers and dates are never a defect. Each remaining difference is
+an accepted departure, run data or a defect. The gate passes only when the engine's verdict is PASS:
+nothing open, evidence complete and current on one clean commit, and a structured visual review of
+every side-by-side. The engine (`skills/ait-design-parity/scripts/parity.py`) takes one config
+describing both sides and writes the proof to `delivery/results/`.
 
 ## Human sign-off gate
 
