@@ -22,6 +22,7 @@ with the `ait-conventions` skill as the shared contract.
 | `/product-review` | `ait-review-critic` | Code Reviewer / Critic | Review implemented changes for blocking issues before completion. |
 | `/product-security` | `ait-security` | Security / RAI | Run security, secrets, SAST, dependency/SCA, and RAI validation. |
 | `/product-qa` | `ait-qa-validation` | QA / Test | Verify acceptance criteria and produce test evidence. |
+| `/product-parity` | `ait-design-parity` | Design Reviewer | Prove the built UI matches the approved prototype (every page, click, persona and theme), classify every difference, and in fix mode drive the gaps to closure (gate `design-parity`). |
 | `/product-deploy` | `ait-deploy` | DevOps | Prepare or execute deployment after mandatory human sign-off. |
 | `/product-run` | `ait-sdlc-orchestrate` | Orchestrator + Scribe | Run or resume the full Plan → Build → Test → Sign-off → Deploy lifecycle. |
 
@@ -105,6 +106,13 @@ auto-detects the stack and runs only tooling already configured in the target re
 
 Use the smallest command that covers the change first; escalate only when needed. Missing tooling
 is reported as skipped, not invented.
+
+When an approved prototype is the UI spec, the UI's test task also carries **`design-parity`**
+(`ait-design-parity`): every prototype page paired with its implementation, every clickable's outcome
+compared on both sides, contrast audited per theme, for every persona, with each difference classified
+as an accepted departure, run data or a defect. It fails while any difference is open. The engine
+(`skills/ait-design-parity/scripts/parity.py`) takes one config describing both sides and writes the
+proof to `delivery/results/`.
 
 ## Human sign-off gate
 

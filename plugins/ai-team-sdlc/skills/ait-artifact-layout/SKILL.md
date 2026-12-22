@@ -35,7 +35,7 @@ The shape follows spec-driven tools: GitHub Spec Kit commits one folder per feat
 | Feature task plan (static) | `specs/features/<NNN-slug>/tasks.md` | `ait-architect` |
 | Decision record | `architecture/adr/NNN-kebab-title.md`, new and Proposed | any specialist; the architect owns architecture decisions; a human accepts |
 | Small implementation decisions | the feature spec's `## Decisions` section | `ait-architect` and the developers |
-| QA, review, security, evaluation results | `delivery/results/` | `ait-qa-test`, `ait-code-reviewer`, `ait-security-rai` |
+| QA, review, security, evaluation results | `delivery/results/` | `ait-qa-test`, `ait-code-reviewer`, `ait-security-rai`, `ait-design-reviewer` (the design-parity proof, its review notes, register and config) |
 | Release acceptance (contract gate) | `delivery/results/acceptance-<version>.md` | a human only |
 | Sign-off record, gate confirmations, waivers | `delivery/approvals.md` (append-only), written when each happens | the orchestrator (sign-off); `ait-scribe` (the rest) |
 | Release plan, rollback plan, deploy evidence | `delivery/release/` | `ait-devops` |

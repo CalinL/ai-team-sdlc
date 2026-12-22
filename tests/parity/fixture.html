@@ -1,0 +1,114 @@
+<!doctype html>
+<!-- Design-parity test fixture: one tiny app that runs in three routing modes, decided by its URL:
+     path  (served under /app/...), query (?route=/x), hash (#/x, the default). `?mut=none` is the
+     prototype; `?mut=broken` plants one defect of each kind the engine must catch. `?theme=light|dark`. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Parity fixture</title>
+<style>
+  :root[data-theme="light"] { --bg: #ffffff; --ink: #111111; --muted: #555555; }
+  :root[data-theme="dark"] { --bg: #111111; --ink: #f2f2f2; --muted: #b8b8b8; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, sans-serif; }
+  main { padding: 24px; }
+  .muted { color: var(--muted); }
+  .faint { color: #333333; }
+  [role=dialog] { border: 1px solid var(--muted); padding: 12px; margin: 12px 24px; }
+  [hidden] { display: none !important; }
+  /* A card restyled in the implementation: no control inside, the design still differs. */
+  body[data-mut="broken"] #list li { background: #ddeeff; border-radius: 10px; }
+</style>
+</head>
+<body>
+<main id="main"></main>
+<footer>Fixture footer</footer>
+<script>
+  const q = new URLSearchParams(location.search);
+  const broken = q.get('mut') === 'broken';
+  const theme = q.get('theme') || 'light';
+  document.documentElement.dataset.theme = theme;
+  const mode = location.pathname.startsWith('/app') ? 'path' : q.has('route') ? 'query' : 'hash';
+  const keep = () => 'mut=' + encodeURIComponent(q.get('mut') || 'none') + '&theme=' + theme;
+  const link = (r) => mode === 'hash' ? '#' + r : mode === 'query' ? '?' + keep() + '&route=' + encodeURIComponent(r) : '/app' + r + '?' + keep();
+  const route = () => mode === 'hash' ? (location.hash.replace(/^#/, '') || '/') : mode === 'query' ? q.get('route') : (location.pathname.slice(4) || '/');
+  if (broken) console.error('fixture: broken build');
+  // A portaled dialog: rendered outside <main>, like a React portal.
+  const help = document.createElement('div');
+  help.setAttribute('role', 'dialog'); help.id = 'dlg-help'; help.setAttribute('aria-label', 'Help'); help.hidden = true;
+  help.innerHTML = 'Help panel <button type="button" id="help-close">Close</button>';
+  document.body.appendChild(help);
+  const main = document.getElementById('main');
+  // Each row's name is a link to its record (data, even though it is short); the Action column is design.
+  const row = (name, action) => '<tr><td><a href="' + link('/people/' + name.split(' ')[0] + '-' + name.length) + '">' + name + '</a></td><td>Active</td><td>' + action + '</td></tr>';
+  document.body.dataset.mut = broken ? 'broken' : 'none';
+  function render() {
+    const r = route();
+    if (r === '/details') {
+      main.innerHTML = '<h1>Details</h1><p class="muted">Every detail in one place.</p><a href="' + link('/') + '">Back</a>';
+      return;
+    }
+    if (r !== '/') { main.innerHTML = '<h1>Somewhere else</h1><a href="' + link('/') + '">Back</a>'; return; }
+    main.innerHTML = `
+      <h1>Home</h1>
+      <p>${broken ? 'Welcome' : 'Welcome back'}</p>
+      ${broken && theme === 'dark' ? '<p class="faint">Low contrast note</p>' : ''}
+      <a href="${link(broken ? '/elsewhere' : '/details')}">Open details</a>
+      ${broken ? '' : '<button type="button" id="settings" aria-controls="dlg-settings" aria-expanded="false">Settings</button>'}
+      <button type="button" id="help" aria-controls="dlg-help" aria-expanded="false">Help</button>
+      <div role="tablist"><button role="tab" id="tab-cards" aria-selected="true">Cards</button><button role="tab" id="tab-table" aria-selected="false">Table</button></div>
+      ${broken ? '<button type="button">Debug</button>' : ''}
+      <button type="button" id="export">Export ${broken ? 'all 14' : 12} items</button>
+      <button type="button" id="save" ${broken ? 'style="background:#c00000;color:#ffffff;border-radius:12px"' : ''}>Save</button>
+      <button type="button" id="refresh">Refresh</button>
+      <button type="button" id="archive" ${broken ? '' : 'disabled'}>Archive</button>
+      <button type="button" id="zoom" aria-labelledby="zoom-label" aria-pressed="false"><svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="5"/></svg></button><span id="zoom-label">Zoom in</span>
+      <label for="search">Search</label> <input id="search" type="search">
+      <button type="button" id="publish">Publish</button>
+      <button type="button" id="more">Load more</button>
+      <button type="button" data-testid="pin" aria-label="${broken ? 'Keep' : 'Pin'}" aria-pressed="false">&#9733;</button>
+      <button type="button" id="signout">Sign out</button>
+      <label><input type="checkbox" id="notify"> Notify me</label>
+      <ul id="list">${broken ? '<li>Order 7781 <button type="button" class="open">Open</button></li><li>Order 7782 <button type="button" class="open">Open</button></li>' : '<li>Item 1 <button type="button" class="open">Open</button></li>'}</ul>
+      <table><thead><tr><th>Name</th><th>Status</th><th>Action</th></tr></thead>
+        <tbody>${broken
+          ? row('Zed Quill', '<a href="' + link('/items/R-77') + '">Delete</a>') + row('Quinn Vale', '') + row('Max Reed', '<a href="' + link('/items/R-79') + '">Edit</a>')
+          : row('Ada Lovelace', '<a href="' + link('/items/P-1') + '">Edit</a>') + row('Grace Hopper', '<a href="' + link('/items/P-2') + '">Edit</a>')}</tbody></table>
+      <h2>Tags</h2>
+      ${broken ? '' : '<ul id="tags"><li>Alpha</li><li>Beta</li></ul>'}
+      <div role="status" id="status"></div>
+      <div role="dialog" id="dlg-settings" aria-label="Settings" hidden>Settings panel</div>`;
+    const status = (t) => { document.getElementById('status').textContent = t; };
+    const s = document.getElementById('settings');
+    if (s) s.addEventListener('click', () => { const d = document.getElementById('dlg-settings'); d.hidden = !d.hidden; s.setAttribute('aria-expanded', String(!d.hidden)); });
+    const h = document.getElementById('help');
+    if (!broken) h.addEventListener('click', () => { help.hidden = !help.hidden; h.setAttribute('aria-expanded', String(!help.hidden)); });
+    document.querySelectorAll('[role=tab]').forEach((t) => t.addEventListener('click', () => {
+      if (broken) return;
+      document.querySelectorAll('[role=tab]').forEach((x) => x.setAttribute('aria-selected', String(x === t)));
+    }));
+    document.getElementById('export').addEventListener('click', () => status('Exported'));
+    if (!broken) document.getElementById('save').addEventListener('click', () => status('Saved'));
+    const z = document.getElementById('zoom');
+    z.addEventListener('click', () => z.setAttribute('aria-pressed', String(z.getAttribute('aria-pressed') !== 'true')));
+    // Both sides react, but differently: the outcome's value must be compared, not only that it changed.
+    document.getElementById('publish').addEventListener('click', () => {
+      if (broken) { status('Permission denied'); console.error('fixture: publish failed'); } else status('Published');
+    });
+    document.getElementById('more').addEventListener('click', () => {
+      const list = document.getElementById('list');
+      if (broken) list.innerHTML = ''; else { const li = document.createElement('li'); li.textContent = 'Item 2'; list.appendChild(li); }
+    });
+    document.querySelectorAll('.open').forEach((o) => o.addEventListener('click', () => status('Opened')));
+    if (broken) document.getElementById('notify').addEventListener('click', (e) => e.preventDefault());  // a checkbox that won't check
+    const pin = document.querySelector('[data-testid=pin]');
+    pin.addEventListener('click', () => pin.setAttribute('aria-pressed', String(pin.getAttribute('aria-pressed') !== 'true')));
+    document.getElementById('signout').addEventListener('click', () => { location.href = 'about:blank'; });
+  }
+  document.getElementById('help-close').addEventListener('click', () => {
+    help.hidden = true; const h = document.getElementById('help'); if (h) h.setAttribute('aria-expanded', 'false');
+  });
+  addEventListener('hashchange', render);
+  render();
+</script>
+</body>
+</html>

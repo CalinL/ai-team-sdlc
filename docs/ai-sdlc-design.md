@@ -376,7 +376,7 @@ flowchart TB
 | 3 | Orchestrator skill (decompose + dispatch + track + resume) | `plugins/ai-team-sdlc/skills/ait-sdlc-orchestrate/SKILL.md` | Skill | ✅ |
 | 4 | Shared gate library | `plugins/ai-team-sdlc/skills/ait-quality-gates/SKILL.md` | Skill | ✅ |
 | 4b | Design toolkit (Plan phase) | `plugins/ai-team-sdlc/skills/{ait-wireframe-to-frontend,frontend-design,theme-factory,web-artifacts-builder,ait-prototype-testing}/SKILL.md` + `NOTICE.md` — `ait-wireframe-to-frontend` is first-party; the rest are vendored/adapted (Apache-2.0) | Skill | ✅ |
-| 5 | Specialist personas | `plugins/ai-team-sdlc/agents/{ait-sdlc-orchestrator,ait-product-designer,ait-product-owner,ait-architect,ait-backend-dev,ait-frontend-dev,ait-devops,ait-qa-test,ait-code-reviewer,ait-security-rai,ait-scribe}.agent.md` | Agent | ✅ |
+| 5 | Specialist personas | `plugins/ai-team-sdlc/agents/{ait-sdlc-orchestrator,ait-product-designer,ait-product-owner,ait-architect,ait-backend-dev,ait-frontend-dev,ait-devops,ait-qa-test,ait-design-reviewer,ait-code-reviewer,ait-security-rai,ait-scribe}.agent.md` | Agent | ✅ |
 | 6 | Shared conventions (contract) | `plugins/ai-team-sdlc/skills/ait-conventions/SKILL.md` | Skill | ✅ |
 | 6b | Repo setup (optional) | `plugins/ai-team-sdlc/skills/ait-init/SKILL.md` | Skill | ✅ |
 | 6c | Contract mode (opt-in, via `.github/ai-sdlc.yml`) | `plugins/ai-team-sdlc/skills/ait-contract-mode/SKILL.md` + `references/` | Skill | ✅ |
@@ -449,7 +449,7 @@ docs/
 .copilot-tracking/                # runtime state (add to .gitignore)
 ```
 
-**Roster:** 11 commands · 21 skills (18 namespaced core + 3 unprefixed vendored) · 11 agents · 1 instructions · `AGENTS.md` · usage doc, organized into 5 phases (Plan · Build · Test · Sign-off · Deploy) + Orchestrator.
+**Roster:** 12 commands · 22 skills (19 namespaced core + 3 unprefixed vendored) · 12 agents · 1 instructions · `AGENTS.md` · usage doc, organized into 5 phases (Plan · Build · Test · Sign-off · Deploy) + Orchestrator.
 
 ---
 

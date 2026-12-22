@@ -26,12 +26,13 @@ Core gates (code tasks):
 | `critic` | test | Code Reviewer finds no blocking issues |
 | `security` | test | secret scan, SAST, SCA, RAI pass (run via the `ait-security` skill) |
 
-Phase gates (plan/deploy tasks):
+Phase gates (plan/deploy tasks, and the UI test task that checks parity):
 
 | id | phase | verifies |
 |----|-------|----------|
 | `design-review` | plan | UX flows/wireframes/tokens/design direction complete & acceptance‑ready (UI work only) |
 | `prototype-review` | plan | clickable prototype built & verified — flows work, no console errors, responsive, a11y smoke passes; stakeholder‑validatable (UI work only) |
+| `design-parity` | test | the parity engine's verdict is PASS on one clean commit: every expected persona × page × theme cell evidenced, every click's outcome matches or is classified, no text change, new contrast failure or new console error left open, side‑by‑sides reviewed in every theme (run via the `ait-design-parity` skill, whose engine ships with the plugin; UI work with an approved prototype only) |
 | `spec-review` | plan | PRD **and** architecture/API/data model complete & internally consistent (PRD acceptance criteria validated here; no separate PRD gate) |
 | `pre-deploy` | deploy | release plan + rollback plan ready; sign‑off = approved |
 | `smoke` | deploy | post‑deploy smoke checks pass |
@@ -40,7 +41,8 @@ Phase gates (plan/deploy tasks):
 Each task declares its `requiredGates` (subset of the ids above). Record results in
 `gateResults` as `not_run | passed | failed | skipped`. `design-review` and `prototype-review`
 are scheduled **only** for user‑facing UI work; for non‑UI specs they are not created (not
-`skipped`).
+`skipped`). `design-parity` is scheduled only when an approved prototype is the UI spec, on the
+test task that validates the UI.
 
 ### Contract mode (only when .github/ai-sdlc.yml defines contract)
 Applies only when the host repository's `.github/ai-sdlc.yml` has a `contract:` block.
@@ -97,10 +99,10 @@ Verdict: PASS | FAIL  (FAIL if any required gate is failed, or skipped without a
 ```
 When reviewer independence is enabled, add to the critic line:
 `(independence: met | not_met | unknown; reviewer: <model id>; lineage: <families or "incomplete">)`
-For a **plan** or **deploy** task, report its phase gate(s) instead:
+For a **plan** or **deploy** task, or the test task that declares `design-parity`, report its phase gate(s) instead:
 ```
 ### Gates — <task-id>
-- <phase-gate>: passed | failed | skipped (reason)   # e.g. design-review / prototype-review / spec-review / pre-deploy / smoke / rollback-ready
+- <phase-gate>: passed | failed | skipped (reason)   # e.g. design-review / prototype-review / spec-review / design-parity / pre-deploy / smoke / rollback-ready
 Verdict: PASS | FAIL
 ```
 Omit gate lines the task did not declare rather than printing `skipped` for gates that never applied.

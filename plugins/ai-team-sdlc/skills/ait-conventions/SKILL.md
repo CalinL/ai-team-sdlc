@@ -27,7 +27,8 @@ The Orchestrator drives this dependency graph; each stage's outputs feed the nex
 idea → design/ideation (ait-product-designer) → prototype (ait-product-designer, verified via ait-prototype-testing)
      → PRD (ait-product-owner) → spec/architecture (ait-architect)
      → final decomposition → implementation (ait-backend-dev / ait-frontend-dev)
-     → QA acceptance (ait-qa-test) → critic review (ait-code-reviewer) → security (ait-security-rai)
+     → QA acceptance (ait-qa-test) → design parity (ait-design-reviewer, when a prototype is the UI spec)
+     → critic review (ait-code-reviewer) → security (ait-security-rai)
      → human sign-off → deploy (ait-devops) → DONE
 ```
 
@@ -38,7 +39,7 @@ idea → design/ideation (ait-product-designer) → prototype (ait-product-desig
   UI work. For API‑only, library, CLI, infrastructure, or batch specs, omit them and start the plan
   at PRD (do not record their gates as `skipped`).
 - Phase mapping for owners: design/prototype/PRD/spec = `plan`; implementation = `build`;
-  QA + critic review + security = `test`; sign‑off = `signoff`; release = `deploy`.
+  QA + design parity + critic review + security = `test`; sign‑off = `signoff`; release = `deploy`.
 - Plan‑phase gates run in order: `design-review` (ideation) → `prototype-review` (prototype) →
   `spec-review` (PRD **and** spec — the PRD's acceptance criteria are validated as part of
   `spec-review`; there is no separate PRD gate). Prototyping is a **throwaway spike** to validate
@@ -120,7 +121,9 @@ Phase gates (used by plan/deploy tasks): **design-review** (design artifacts com
 acceptance‑ready), **prototype-review** (clickable prototype built & verified — flows work, no
 console errors, responsive, a11y smoke), **spec-review** (spec/API/data model complete &
 consistent), **pre-deploy** (release + rollback plan ready), **smoke** (post‑deploy smoke checks),
-**rollback-ready** (rollback verified). The full catalog with ids lives in the `ait-quality-gates` skill.
+**rollback-ready** (rollback verified). Test-phase gate for UI work whose approved prototype is the
+UI spec: **design-parity** (the implementation matches the prototype, proved by the engine that ships
+with `ait-design-parity`). The full catalog with ids lives in the `ait-quality-gates` skill.
 
 Use the smallest command that covers the change; escalate to full‑suite only when needed. Only
 run gates that already exist in the target repo — never invent tooling. A required gate whose
