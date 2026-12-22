@@ -22,6 +22,7 @@ with the `ait-conventions` skill as the shared contract.
 | `/product-review` | `ait-review-critic` | Code Reviewer / Critic | Review implemented changes for blocking issues before completion. |
 | `/product-security` | `ait-security` | Security / RAI | Run security, secrets, SAST, dependency/SCA, and RAI validation. |
 | `/product-qa` | `ait-qa-validation` | QA / Test | Verify acceptance criteria and produce test evidence. |
+| `/product-parity` | `ait-design-parity` | Design Reviewer | Prove the built UI matches the approved prototype's look and feel and behaviour (every page, persona and theme; real data wins over mock data), classify every difference, and in fix mode return lane briefs the orchestrator dispatches (gate `design-parity`). |
 | `/product-deploy` | `ait-deploy` | DevOps | Prepare or execute deployment after mandatory human sign-off. |
 | `/product-run` | `ait-sdlc-orchestrate` | Orchestrator + Scribe | Run or resume the full Plan → Build → Test → Sign-off → Deploy lifecycle. |
 
@@ -62,7 +63,7 @@ shared contract, so no repo-level instructions file is required.
 | 1. Initialize or resume | Orchestrator reads a spec/idea or existing `.copilot-tracking\<run-id>\`. | Tracking store created or resumed. |
 | 2. Plan | Ideation, prototyping (UI work), PRD, and tech specs shape the work. | Design direction, verified clickable prototype, PRD, specs, acceptance criteria, decisions. |
 | 3. Decompose | Orchestrator breaks work into atomic tasks with owners, deps, gates, and status. | The committed feature `tasks.md` imported into `state.json`; `plan.md`. |
-| 4. Build/Test loop | Ready tasks are dispatched to implementation, QA, review, and security specialists. | Code changes, inbox handoffs, gate evidence. |
+| 4. Build/Test loop | Ready tasks are dispatched to implementation, QA, design parity (UI work whose approved prototype is the UI spec), review, and security specialists. | Code changes, inbox handoffs, gate evidence, the design-parity proof. |
 | 5. Human sign-off | Product Owner, Security Team, and Tech Lead approve or request changes. | Approval to deploy, or follow-up tasks. |
 | 6. Deploy | DevOps performs release work and rollback planning after approval. | Deployment result and rollback notes. |
 | 7. DONE | Orchestrator marks the run done only when every in-scope task passes required gates. | Concise `DONE` summary and tracking path. |
@@ -105,6 +106,16 @@ auto-detects the stack and runs only tooling already configured in the target re
 
 Use the smallest command that covers the change first; escalate only when needed. Missing tooling
 is reported as skipped, not invented.
+
+When an approved prototype is the UI spec, the UI's test task also carries **`design-parity`**
+(`ait-design-parity`, agent `ait-design-reviewer`): the built UI must match the prototype's **look and
+feel and behaviour**, not its content. Every prototype page is paired with its implementation, every UI control clicked on both sides and its outcome compared (rows of data sampled per list, skipped controls checked by hand), the structure, UI copy and computed styles compared, and
+contrast audited per theme, for every persona. The product's real data wins over the prototype's mock
+data: text in rows, lists and cards, numbers and dates are never a defect. Each remaining difference is
+an accepted departure, run data or a defect. The gate passes only when the engine's verdict is PASS:
+nothing open, evidence complete and current on one clean commit, and a structured visual review of
+every side-by-side. The engine (`skills/ait-design-parity/scripts/parity.py`) takes one config
+describing both sides and writes the proof to `delivery/results/`.
 
 ## Human sign-off gate
 
@@ -187,7 +198,7 @@ no silent fallback to default mode. Unknown keys only produce a warning. (An omi
 | 2. Design (optional) | Only when `stages.design` is true (the default) and the work has UI. | Design direction |
 | 3. Prototype (UI work) | With `ui-spec`, the prototype defines canonical `data-testid` attributes and, once accepted, is kept as the UI specification (never shipped). | `paths.prototype` |
 | 4. Specs | The Architect writes implementation specs against the stories and the accepted prototype; it does not dispatch other agents. | `paths.specs` |
-| 5. Build / Test | Implementation reuses the prototype's selectors; QA re-runs those flows against the build. | Code, tests, `paths.results` |
+| 5. Build / Test | Implementation reuses the prototype's selectors; QA re-runs those flows against the build; the Design Reviewer proves the whole UI matches the prototype (gate `design-parity`). | Code, tests, the design-parity proof, `paths.results` |
 | 6. Sign-off | The usual three-approver human sign-off, plus `release-acceptance` when configured. | `delivery/approvals.md` sign-off record |
 | 7. Deploy | Unchanged: ships the approved artifact only. | Release evidence |
 

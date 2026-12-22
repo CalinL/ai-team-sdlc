@@ -4,7 +4,7 @@
 #   pwsh tests/run.ps1 -Tier agents -Case layout-*
 #   pwsh tests/run.ps1 -Tier e2e -E2E default
 param(
-  [ValidateSet('static', 'recipes', 'showcase', 'agents', 'e2e', 'free', 'all')][string]$Tier = 'free',
+  [ValidateSet('static', 'recipes', 'showcase', 'parity', 'agents', 'e2e', 'free', 'all')][string]$Tier = 'free',
   [string[]]$Case = @('*'),              # agents: case-name wildcards
   [int]$Runs = 0,                        # agents: override runs per case
   [string]$Model = '',                   # agents/e2e: override the model
@@ -31,6 +31,9 @@ if ($Tier -in 'recipes', 'free', 'all') {
 }
 if ($Tier -in 'showcase', 'free', 'all') {
   Step 'showcase browser tests' { & $python "$here/showcase/run_showcase.py" }
+}
+if ($Tier -in 'parity', 'free', 'all') {
+  Step 'design parity engine' { & $python "$here/parity/run_parity.py" }
 }
 if ($Tier -in 'free', 'all') {
   Step 'agent harness dry run' { pwsh -NoProfile -File "$here/agents/run_agents.ps1" -DryRun -Runs 1 }

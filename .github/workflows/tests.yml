@@ -48,6 +48,8 @@ jobs:
         run: python tests/recipes/run_recipes.py
       - name: Showcase browser tests (Simulate kit and check-prototype.py)
         run: python tests/showcase/run_showcase.py
+      - name: Design parity engine (fixture pair and planted defects)
+        run: python tests/parity/run_parity.py
       - name: Agent harness dry run
         shell: pwsh
         run: ./tests/agents/run_agents.ps1 -DryRun -Runs 1

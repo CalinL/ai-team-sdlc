@@ -122,7 +122,7 @@ Task kinds, in this order (each task records its `kind` in `state.json`):
 | `prototype` | `ait-product-designer` | plan | `prototype-review` — UI work only |
 | `specs` | `ait-architect` | plan | `spec-review` |
 | `build` | `ait-backend-dev` / `ait-frontend-dev` | build | per `ait-quality-gates` |
-| `test` | `ait-qa-test` / `ait-code-reviewer` / `ait-security-rai` | test | per `ait-quality-gates` |
+| `test` | `ait-qa-test` / `ait-design-reviewer` / `ait-code-reviewer` / `ait-security-rai` | test | per `ait-quality-gates` (`ait-design-reviewer`: `design-parity`, only with `stages.prototype: ui-spec`) |
 | `signoff` | humans | signoff | the mandatory sign-off (unchanged) |
 | `deploy` | `ait-devops` | deploy | `pre-deploy` → `smoke` → `rollback-ready` |
 
@@ -139,7 +139,8 @@ Task kinds, in this order (each task records its `kind` in `state.json`):
 - The prototype defines canonical `data-testid` attributes on its **critical flows**.
 - Once its `prototype-accepted` gate is met (§7), the prototype is **kept as the UI
   specification**: implementation reuses its `data-testid` selectors, and QA re-runs those flows
-  against the build.
+  against the build. A `test` task for `ait-design-reviewer` (gate `design-parity`) also proves the
+  whole UI matches it, page by page; its engine pairs controls by `data-testid` first.
 - Any later change to the accepted prototype — including a new `-v<N+1>` version the user
   creates — changes its digest (§13): the gate becomes **stale**, and specs written against the
   old digest are flagged for review.

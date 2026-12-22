@@ -48,6 +48,7 @@ task to that owner agent and never does the work itself.
 | UI implementation, client state, accessibility (production UI from the spec, never a prototype) | `ait-frontend-dev` | `ait-implementation` | build |
 | CI/CD, IaC, environments, release, rollback | `ait-devops` | `ait-deploy` | deploy |
 | Test plans, automated tests, acceptance verification | `ait-qa-test` | `ait-qa-validation` | test |
+| Built UI matches the approved prototype (pages, clicks, personas, themes) | `ait-design-reviewer` | `ait-design-parity` | test |
 | Code review, correctness, maintainability | `ait-code-reviewer` | `ait-review-critic` | test |
 | SAST/secret/SCA scans, threat model, RAI (feeds sign‑off) | `ait-security-rai` | `ait-security` | test |
 
@@ -59,6 +60,10 @@ unclear, plan a spike and say so in the plan. In contract mode the prototype use
 **Plan‑phase gate assignment:** ideation task → `design-review`; prototype task → `prototype-review`;
 PRD task and spec task → `spec-review` (the PRD's acceptance criteria are validated as part of
 `spec-review`). There is no separate PRD gate.
+
+**Test‑phase parity:** when an approved prototype is the UI spec, add one test task for
+`ait-design-reviewer` after the UI build tasks, gated by `design-parity` (deps: those build tasks).
+Its defects route back to the owning `ait-frontend-dev` / `ait-backend-dev` task as rework.
 ## Task template (one row of a feature's committed `tasks.md`)
 ```
 | ref   | story  | title                       | owner           | phase | deps  | acceptance                                                                       | requiredGates   |

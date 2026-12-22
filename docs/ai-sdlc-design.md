@@ -18,7 +18,7 @@ flowchart TB
         direction LR
         PLAN["🧭 PLAN<br/>🤖 AI Agents<br/>🎨 Product Designer AI Agent<br/>📋 Product Owner AI Agent<br/>🏛️ Architect AI Agent<br/>———<br/>👥 Humans<br/>Product Owner · Tech Lead / Architect"]
         BUILD["🔨 BUILD<br/>🤖 AI Agents<br/>💻 Backend Dev AI Agent<br/>🖥️ Frontend Dev AI Agent<br/>———<br/>👥 Humans<br/>Software Engineers · Tech Lead"]
-        TEST["✅ TEST<br/>🤖 AI Agents<br/>🧪 QA AI Agent<br/>🔎 Code Critic AI Agent<br/>🛡️ Security / RAI AI Agent<br/>———<br/>👥 Humans<br/>QA / Test Lead · Tech Lead · Security Team"]
+        TEST["✅ TEST<br/>🤖 AI Agents<br/>🧪 QA AI Agent<br/>🎯 Design Reviewer AI Agent<br/>🔎 Code Critic AI Agent<br/>🛡️ Security / RAI AI Agent<br/>———<br/>👥 Humans<br/>QA / Test Lead · Tech Lead · Security Team"]
         PLAN --> BUILD --> TEST
     end
 
@@ -65,7 +65,7 @@ flowchart TB
 |---|---|---|---|
 | 🧭 **Plan** | Product Designer · Product Owner · Architect | Product Owner · Tech Lead/Architect | Design direction + verified prototype + agreed spec |
 | 🔨 **Build** | Backend Dev · Frontend Dev | Software Engineers · Tech Lead | Working code |
-| ✅ **Test** | QA · Code Critic · Security/RAI AI Agents | QA / Test Lead · Tech Lead · Security Team | Reviewed, secure, validated against acceptance criteria |
+| ✅ **Test** | QA · Design Reviewer · Code Critic · Security/RAI AI Agents | QA / Test Lead · Product Owner · Tech Lead · Security Team | Reviewed, secure, validated against acceptance criteria, and matching the approved prototype's look and feel (UI work) |
 | 🔐 **Sign‑off** | *(humans decide)* | Product Owner · Security Team · Tech Lead | Governance approval to ship |
 | 🚀 **Deploy** | DevOps AI Agent | DevOps / SRE | Released safely, with rollback |
 
@@ -77,7 +77,7 @@ flowchart TB
 2. **The Orchestrator takes over.** The AI‑SDLC Orchestrator reads the idea, **decomposes it into small, ordered tasks** with clear acceptance criteria, and writes them to a tracking file so nothing is lost.
 3. **Plan.** The Product Designer, Product Owner, and Architect AI Agents turn the idea into a **verified prototype (for UI work), a PRD, and an agreed technical spec**. Humans (Product Owner, Tech Lead) review and steer.
 4. **Build.** The Backend and Frontend Dev AI Agents **write the code**. Every change must pass automated **quality gates** (build, tests, lint) — the same gates a human's code would.
-5. **Test.** The QA, Code Critic, and Security/RAI AI Agents **validate the work against the acceptance criteria, review it for blocking defects, and run security/RAI checks**. If something fails, the Orchestrator sends it back to Build automatically.
+5. **Test.** The QA, Code Critic, and Security/RAI AI Agents **validate the work against the acceptance criteria, review it for blocking defects, and run security/RAI checks**. For UI work with an approved prototype, the Design Reviewer AI Agent **proves the built UI matches the prototype's look and feel and behaviour**, page by page, in light and dark, with the product's real data in place of the prototype's mock data. If something fails, the Orchestrator sends it back to Build automatically.
 6. **Human sign‑off (governance gate).** Nothing ships on AI's say‑so. **Product Owner, Security Team, and Tech Lead review and approve** — or request changes, which loop back to Build.
 7. **Deploy.** Once approved, the DevOps AI Agent **releases safely**, with a rollback plan, overseen by DevOps/SRE.
 8. **Production.** The result is a shipped feature that is **traceable** (who/what did each step) and **governed** (passed every gate and the human approval).
@@ -98,7 +98,7 @@ flowchart TB
     PRD["🧭 PRD<br/>🤖 📋 Product Owner AI<br/>requirements · acceptance criteria<br/>gate: spec-review"]
     SPEC["🧭 SPEC<br/>🤖 🏛️ Architect AI<br/>architecture · API · ADRs<br/>gate: spec-review"]
     IMPL["🔨 IMPLEMENT<br/>🤖 💻 Backend + 🖥️ Frontend Dev AI<br/>code + tests<br/>gate: build · lint · unit"]
-    TEST["✅ TEST<br/>🤖 🧪 QA + 🔎 Critic + 🛡️ Security/RAI AI<br/>acceptance · review · SAST/RAI<br/>gate: qa · review · security"]
+    TEST["✅ TEST<br/>🤖 🧪 QA + 🎯 Design Reviewer + 🔎 Critic + 🛡️ Security/RAI AI<br/>acceptance · design parity · review · SAST/RAI<br/>gate: qa · design-parity · review · security"]
     SIGN["🔐 SIGN-OFF<br/>humans decide · governance gate"]
     DEPLOY["🚀 DEPLOY<br/>🤖 ⚙️ DevOps AI<br/>release · rollback plan<br/>gate: pre-deploy · smoke"]
     PROD["📦 PRODUCTION<br/>shipped · traceable · governed"]
@@ -176,6 +176,9 @@ Sources consulted: the *Governed AI‑SDLC Plan* (githubabcs/gh‑abcs‑admin),
 
 ### Primitive conventions (confirmed)
 
+Locations as a host repository would hold them; this repository ships them as a plugin under
+`plugins/ai-team-sdlc/` (`agents/`, `skills/`, `prompts/`, `plugin.json`) and uses no instructions file.
+
 | Primitive | Location | Key frontmatter | Portable? |
 |---|---|---|---|
 | Agent | `.github/agents/<name>.agent.md` | `name`, `description`, `model`, `tools[]`, `agents:[]`, `handoffs:[]` | VS Code + CLI (via plugin) |
@@ -208,6 +211,7 @@ flowchart TB
         C5[/product-review/]
         C6[/product-security/]
         C4[/product-qa/]
+        C8[/product-parity/]
         C7[/product-deploy/]
         C0[/product-run · full chain/]
     end
@@ -222,6 +226,7 @@ flowchart TB
         S5[ait-review-critic]
         S6[ait-security]
         S4[ait-qa-validation]
+        S8[ait-design-parity]
         S7[ait-deploy]
     end
 
@@ -233,6 +238,7 @@ flowchart TB
         A5[Code Reviewer / Critic]
         A6[Security / RAI]
         A4[QA / Test]
+        A8[Design Reviewer]
         A7[DevOps / IaC]
     end
 
@@ -245,9 +251,10 @@ flowchart TB
     C4 --> S4 --> A4
     C5 --> S5 --> A5
     C6 --> S6 --> A6
+    C8 --> S8 --> A8
     C7 --> S7 --> A7
     C0 --> ORCH[SDLC Orchestrator + Scribe]
-    ORCH --> S1 & S1b & S1c & S2 & S3 & S4 & S5 & S6 & S7
+    ORCH --> S1 & S1b & S1c & S2 & S3 & S4 & S5 & S6 & S8 & S7
 
     classDef plan   fill:#6366f1,stroke:#4338ca,color:#fff
     classDef build  fill:#f59e0b,stroke:#b45309,color:#111
@@ -257,7 +264,7 @@ flowchart TB
 
     class C1,C1b,C1c,C2,S1,S1b,S1c,S2,A1,A2 plan
     class C3,S3,A3 build
-    class C4,C5,C6,S4,S5,S6,A4,A5,A6 test
+    class C4,C5,C6,C8,S4,S5,S6,S8,A4,A5,A6,A8 test
     class C7,S7,A7 deploy
     class C0,ORCH orch
 ```
@@ -276,7 +283,7 @@ flowchart TB
 
     subgraph FLOW[DevSecOps pipeline]
         direction LR
-        PLAN[🧭 PLAN<br/>Ideate · Prototype · Specs] --> BUILD[🔨 BUILD<br/>Dev] --> TEST[✅ TEST<br/>QA · Critic · Security] --> SIGN{{🔐 SIGN‑OFF<br/>Security + Product<br/>human approval}} --> DEPLOY[🚀 DEPLOY<br/>DevOps / IaC · Release]
+        PLAN[🧭 PLAN<br/>Ideate · Prototype · Specs] --> BUILD[🔨 BUILD<br/>Dev] --> TEST[✅ TEST<br/>QA · Design parity · Critic · Security] --> SIGN{{🔐 SIGN‑OFF<br/>Security + Product<br/>human approval}} --> DEPLOY[🚀 DEPLOY<br/>DevOps / IaC · Release]
     end
 
     ORCH -.->|start / resume| PLAN
@@ -315,7 +322,7 @@ flowchart TB
 |---|---|---|
 | 🧭 **Plan** | `/product-design`, `/product-prototype`, `/product-showcase`, `/product-specs` | Product Designer · Product Owner · Architect |
 | 🔨 **Build** | `/product-implement` | Backend/Frontend Dev |
-| ✅ **Test** | `/product-qa`, `/product-review`, `/product-security` | QA / Test · Code Reviewer/Critic · Security/RAI |
+| ✅ **Test** | `/product-qa`, `/product-parity`, `/product-review`, `/product-security` | QA / Test · Design Reviewer (when an approved prototype is the UI spec) · Code Reviewer/Critic · Security/RAI |
 | 🔐 **Sign‑off** | *(human approval gate)* | Product Owner + Security Team + Tech Lead approve/reject |
 | 🚀 **Deploy** | `/product-deploy` | DevOps / IaC |
 | ♾️ **All** | `/product-run` | Orchestrator + Scribe (runs every phase with gates) |
@@ -333,7 +340,10 @@ flowchart TB
     G1 -->|pass| E["/product-qa → tests + acceptance"]
     E --> G2{"qa gate"}
     G2 -->|fail| D
-    G2 -->|pass| F["/product-review + /product-security<br/>critic + SAST/RAI"]
+    G2 -->|pass| P["/product-parity → built UI vs approved prototype<br/>look and feel · behaviour (UI work with an approved prototype)"]
+    P --> GP{"design-parity gate"}
+    GP -->|fail| D
+    GP -->|pass| F["/product-review + /product-security<br/>critic + SAST/RAI"]
     F --> G3{"review + security gate"}
     G3 -->|fail| D
     G3 -->|pass| H(["task ✓ → next task"])
@@ -371,12 +381,12 @@ flowchart TB
 
 | # | Component | Path | Type | Portable |
 |---|-----------|------|------|:---:|
-| 1 | Phase commands | `plugins/ai-team-sdlc/prompts/product-{design,prototype,showcase,specs,implement,review,security,qa,deploy,run}.prompt.md` | Prompt | VS Code |
-| 2 | Phase skills | `plugins/ai-team-sdlc/skills/{ait-product-design,ait-product-prototype,ait-product-showcase,ait-tech-specs,ait-implementation,ait-review-critic,ait-security,ait-qa-validation,ait-deploy}/SKILL.md` | Skill | ✅ |
+| 1 | Phase commands | `plugins/ai-team-sdlc/prompts/product-{idea,design,prototype,showcase,specs,implement,review,security,qa,parity,deploy,run}.prompt.md` | Prompt | VS Code |
+| 2 | Phase skills | `plugins/ai-team-sdlc/skills/{ait-idea,ait-product-design,ait-product-prototype,ait-product-showcase,ait-tech-specs,ait-implementation,ait-review-critic,ait-security,ait-qa-validation,ait-design-parity,ait-deploy}/SKILL.md` (`ait-design-parity` bundles its engine, `scripts/parity.py`) | Skill | ✅ |
 | 3 | Orchestrator skill (decompose + dispatch + track + resume) | `plugins/ai-team-sdlc/skills/ait-sdlc-orchestrate/SKILL.md` | Skill | ✅ |
 | 4 | Shared gate library | `plugins/ai-team-sdlc/skills/ait-quality-gates/SKILL.md` | Skill | ✅ |
 | 4b | Design toolkit (Plan phase) | `plugins/ai-team-sdlc/skills/{ait-wireframe-to-frontend,frontend-design,theme-factory,web-artifacts-builder,ait-prototype-testing}/SKILL.md` + `NOTICE.md` — `ait-wireframe-to-frontend` is first-party; the rest are vendored/adapted (Apache-2.0) | Skill | ✅ |
-| 5 | Specialist personas | `plugins/ai-team-sdlc/agents/{ait-sdlc-orchestrator,ait-product-designer,ait-product-owner,ait-architect,ait-backend-dev,ait-frontend-dev,ait-devops,ait-qa-test,ait-code-reviewer,ait-security-rai,ait-scribe}.agent.md` | Agent | ✅ |
+| 5 | Specialist personas | `plugins/ai-team-sdlc/agents/{ait-sdlc-orchestrator,ait-product-designer,ait-product-owner,ait-architect,ait-backend-dev,ait-frontend-dev,ait-devops,ait-qa-test,ait-design-reviewer,ait-code-reviewer,ait-security-rai,ait-scribe}.agent.md` | Agent | ✅ |
 | 6 | Shared conventions (contract) | `plugins/ai-team-sdlc/skills/ait-conventions/SKILL.md` | Skill | ✅ |
 | 6b | Repo setup (optional) | `plugins/ai-team-sdlc/skills/ait-init/SKILL.md` | Skill | ✅ |
 | 6c | Contract mode (opt-in, via `.github/ai-sdlc.yml`) | `plugins/ai-team-sdlc/skills/ait-contract-mode/SKILL.md` + `references/` | Skill | ✅ |
@@ -412,23 +422,28 @@ and results are committed where the `ait-artifact-layout` skill puts them.
 **Resume =** read `state.json` (canonical), skip `done`, re‑run any `in_progress`, continue at the
 first ready task — no finished work redone.
 
-### Proposed file tree
+### File tree (as shipped)
 
 ```
-.github/
+plugins/ai-team-sdlc/
+  plugin.json
   prompts/
-    product-design.prompt.md      product-prototype.prompt.md
-    product-showcase.prompt.md    product-specs.prompt.md
-    product-implement.prompt.md   product-review.prompt.md
-    product-security.prompt.md    product-qa.prompt.md
+    product-idea.prompt.md        product-design.prompt.md
+    product-prototype.prompt.md   product-showcase.prompt.md
+    product-specs.prompt.md       product-implement.prompt.md
+    product-review.prompt.md      product-security.prompt.md
+    product-qa.prompt.md          product-parity.prompt.md
     product-deploy.prompt.md      product-run.prompt.md
   skills/
     ait-product-design/SKILL.md       ait-product-prototype/SKILL.md
     ait-product-showcase/SKILL.md     ait-tech-specs/SKILL.md
     ait-implementation/SKILL.md       ait-review-critic/SKILL.md
     ait-security/SKILL.md             ait-qa-validation/SKILL.md
+    ait-design-parity/SKILL.md        ait-design-parity/scripts/parity.py
     ait-deploy/SKILL.md               ait-sdlc-orchestrate/SKILL.md
-    ait-quality-gates/SKILL.md
+    ait-quality-gates/SKILL.md        ait-idea/SKILL.md
+    ait-conventions/SKILL.md          ait-init/SKILL.md
+    ait-contract-mode/SKILL.md        ait-artifact-layout/SKILL.md
     # design toolkit (Plan phase — ait-wireframe-to-frontend is first-party)
     ait-wireframe-to-frontend/SKILL.md
     frontend-design/SKILL.md      theme-factory/SKILL.md
@@ -439,19 +454,20 @@ first ready task — no finished work redone.
     ait-product-designer.agent.md     ait-product-owner.agent.md
     ait-architect.agent.md            ait-backend-dev.agent.md
     ait-frontend-dev.agent.md         ait-devops.agent.md
-    ait-qa-test.agent.md              ait-code-reviewer.agent.md
-    ait-security-rai.agent.md
-  instructions/
-    ai-sdlc.instructions.md
+    ait-qa-test.agent.md              ait-design-reviewer.agent.md
+    ait-code-reviewer.agent.md        ait-security-rai.agent.md
+.github/plugin/marketplace.json   # marketplace registration
 AGENTS.md
 docs/
-  ai-sdlc-usage.md
-.copilot-tracking/                # runtime state (add to .gitignore)
+  ai-sdlc-usage.md  ai-sdlc-design.md  changes/
+tests/
+.copilot-tracking/                # runtime state in a host repo (git-ignored)
 ```
 
-**Roster:** 11 commands · 21 skills (18 namespaced core + 3 unprefixed vendored) · 11 agents · 1 instructions · `AGENTS.md` · usage doc, organized into 5 phases (Plan · Build · Test · Sign-off · Deploy) + Orchestrator.
+**Roster:** 12 commands · 22 skills (19 namespaced core + 3 unprefixed vendored) · 12 agents · `AGENTS.md` · usage doc, organized into 5 phases (Plan · Build · Test · Sign-off · Deploy) + Orchestrator.
 
 ---
 
 *Phases 1–2 (research + design) are captured above. Phase 4 (scaffold) is **built** — the file
-tree above exists under `.github/` with `AGENTS.md` and `docs/ai-sdlc-usage.md`.*
+tree above is the repository as shipped: the plugin under `plugins/ai-team-sdlc/`, with the marketplace
+registration, `AGENTS.md`, `docs/` and `tests/` beside it.*

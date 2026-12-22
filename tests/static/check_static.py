@@ -286,7 +286,8 @@ def relative_links_resolve():
 
 @check
 def versions_and_counts():
-    """plugin.json and both marketplace versions agree; README and design-doc skill counts match the skills on disk."""
+    """plugin.json and both marketplace versions agree; every stated count of skills, agents and commands (README,
+    design doc, demo page, slide deck) matches the files on disk."""
     errors = []
     p = json.loads(read(os.path.join(PLUGIN, "plugin.json")))
     m = json.loads(read(os.path.join(ROOT, ".github", "plugin", "marketplace.json")))
@@ -302,6 +303,24 @@ def versions_and_counts():
                        read(os.path.join(ROOT, "docs", "ai-sdlc-design.md")))
     if not roster or tuple(map(int, roster.groups())) != (len(names), core, vendored):
         errors.append(f"design roster {roster and roster.groups()} != ({len(names)}, {core}, {vendored})")
+    # Agents and commands too: every place that states the team's size must match the files on disk.
+    agents = len(glob.glob(os.path.join(PLUGIN, "agents", "*.agent.md")))
+    prompts = len(glob.glob(os.path.join(PLUGIN, "prompts", "*.prompt.md")))
+    design = read(os.path.join(ROOT, "docs", "ai-sdlc-design.md"))
+    stated = [("README agents", re.search(r"\| (\d+) specialist agent personas", read(os.path.join(ROOT, "README.md"))), agents),
+              ("design roster agents", re.search(r"· (\d+) agents", design), agents),
+              ("design roster commands", re.search(r"(\d+) commands ·", design), prompts),
+              ("demo agents", re.search(r'<div class="n">(\d+)</div><div class="l">specialist AI agent',
+                                        read(os.path.join(ROOT, "docs", "demo", "ai-sdlc-lifecycle.html"))), agents)]
+    slides = read(os.path.join(ROOT, "docs", "slides", "imagine-if-to-ship-it.html"))
+    stated += [("slides card", m, agents) for m in re.finditer(r"<em>(\d+) agents · \d+ skills</em>", slides)]
+    stated += [("slides card skills", m, len(names)) for m in re.finditer(r"<em>\d+ agents · (\d+) skills</em>", slides)]
+    q = "&quot;"
+    stated += [("slides poster agents", re.search(rf"class={q}n{q}&gt;(\d+)&lt;/div&gt;&lt;div class={q}l{q}&gt;Specialist AI agents", slides), agents),
+               ("slides poster skills", re.search(rf"class={q}n{q}&gt;(\d+)&lt;/div&gt;&lt;div class={q}l{q}&gt;Reusable skills", slides), len(names))]
+    for label, m, want in stated:
+        if not m or int(m.group(1)) != want:
+            errors.append(f"{label}: {m and m.group(1)} != {want} on disk")
     return errors
 
 

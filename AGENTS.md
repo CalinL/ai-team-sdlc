@@ -5,9 +5,9 @@ This repository contains a **reusable, spec‑agnostic agentic SDLC system**: a 
 work into verifiable tasks, dispatching each to the right specialist **AI agent**, enforcing
 **quality gates**, keeping a **resumable** record of progress, and reporting `DONE`.
 
-It is **portable**: the reusable logic lives in **Skills** (`.github/skills/*/SKILL.md`) and
+It is **portable**: the reusable logic lives in **Skills** (`plugins/ai-team-sdlc/skills/*/SKILL.md`) and
 this `AGENTS.md`, which are read by **both** VS Code Copilot and the Copilot CLI. The
-`.github/agents/*.agent.md` personas and `.github/prompts/*.prompt.md` commands are the VS
+`plugins/ai-team-sdlc/agents/*.agent.md` personas and `plugins/ai-team-sdlc/prompts/*.prompt.md` commands are the VS
 Code entry points; in the CLI you invoke the same skills directly (see **Running** below).
 
 > Point it at *any* specs later and say "implement all this." It resumes from where it left
@@ -26,6 +26,7 @@ Code entry points; in the CLI you invoke the same skills directly (see **Running
 | 🧭 Plan | `/product-specs` | `ait-tech-specs` | Product Owner, Architect | Product Owner, Tech Lead/Architect |
 | 🔨 Build | `/product-implement` | `ait-implementation` | Backend Dev, Frontend Dev | Software Engineers, Tech Lead |
 | ✅ Test | `/product-qa` | `ait-qa-validation` | QA / Test | QA Lead |
+| ✅ Test | `/product-parity` | `ait-design-parity` | Design Reviewer | Product Owner, QA Lead |
 | ✅ Test | `/product-review` | `ait-review-critic` | Code Reviewer / Critic | Tech Lead |
 | ✅ Test | `/product-security` | `ait-security` | Security / RAI | Security Team |
 | 🔐 Sign‑off | *(human gate)* | — | — | Product Owner, Security Team, Tech Lead |
@@ -53,8 +54,8 @@ the stage skills own the flows, decisions, and gates (`design-review`, `prototyp
 | `ait-prototype-testing` | `ait-product-prototype`, `ait-product-showcase` | Verify the prototype in a real browser via the **Playwright MCP**; feeds `prototype-review` | repurposed from Anthropic `webapp-testing`, Apache-2.0 |
 
 `ait-prototype-testing` tests the *prototype we designed* (feeds `prototype-review`); `ait-qa-validation`
-tests the *product built from spec* (feeds `acceptance`) — they are deliberately separate. Vendored
-skills keep their upstream `LICENSE.txt`; see `.github/skills/NOTICE.md` for attribution.
+tests the *product built from spec* (feeds `acceptance`) — they are deliberately separate. `ait-design-parity` (agent `ait-design-reviewer`) closes the loop between them: once the prototype is approved, it proves the built product matches it, page by page and click by click (gate `design-parity`). Vendored
+skills keep their upstream `LICENSE.txt`; see `plugins/ai-team-sdlc/skills/NOTICE.md` for attribution.
 
 
 ---
@@ -164,7 +165,7 @@ Every specialist finishes by writing **one** inbox file named
 ### 5. Quality gates (see `ait-quality-gates` skill)
 A task is **complete** only when every required gate passes. Gates auto‑detect the stack:
 `build → lint → unit tests → acceptance (qa) → critic review → security (SAST/secrets/deps/RAI)`,
-plus phase gates (`design-review`, `prototype-review`, `spec-review`, `pre-deploy`, `smoke`, `rollback-ready`).
+plus phase gates (`design-review`, `prototype-review`, `design-parity`, `spec-review`, `pre-deploy`, `smoke`, `rollback-ready`).
 Agent‑authored code passes the **same** gates as human code — no exemptions. A required gate whose
 tooling is absent is `skipped` and **blocks** the task unless a human waiver is recorded in `delivery/approvals.md`.
 

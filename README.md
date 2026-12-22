@@ -38,7 +38,8 @@ or download its [self-contained HTML guide](docs/accelerator/index.html) for off
 ## The lifecycle
 
 ```
-ideate → prototype (UI only) → PRD → spec → implement → test (QA + critic + security)
+ideate → prototype (UI only) → PRD → spec → implement
+       → test (QA + design parity with the approved prototype + critic + security)
        → human sign-off → deploy
 ```
 
@@ -78,7 +79,7 @@ copilot -p "Use the ait-init skill to set up this repo"
 ## Why it wins
 
 - **One team, idea to production.** A single orchestrator drives ideation, prototyping, specs, build, test, sign-off, and deploy — no hand-offs lost between tools.
-- **Quality gates on every task.** AI-authored code passes the *same* build, lint, unit, acceptance, critic-review, and security gates as human code. A task is `DONE` only when every required gate passes.
+- **Quality gates on every task.** AI-authored code passes the *same* build, lint, unit, acceptance, critic-review, and security gates as human code, and UI work built from an approved prototype passes `design-parity`. A task is `DONE` only when every required gate passes.
 - **Resumable by design.** Runs persist canonical state, skip finished work, recover from crashes, and never redo what's done — so long jobs survive interruptions.
 - **One human governance sign-off.** Product Owner, Security, and Tech Lead approve before deploy; agents never self-approve. Control without micromanaging.
 - **Portable.** Install once; it works across VS Code Copilot and the Copilot CLI, in any repo, with zero in-repo duplication.
@@ -96,6 +97,7 @@ copilot -p "Use the ait-init skill to set up this repo"
 | `ait-backend-dev` | Server logic, APIs, data, persistence, backend tests | Build | `/product-implement` |
 | `ait-frontend-dev` | UI, client state, routes, accessibility, frontend tests | Build | `/product-implement` |
 | `ait-qa-test` | Test plans, acceptance verification, regression evidence | Test | `/product-qa` |
+| `ait-design-reviewer` | Proves the built UI matches the approved prototype, page by page, persona by persona, light and dark | Test | `/product-parity` |
 | `ait-code-reviewer` | Critical review for blocking correctness and maintainability defects | Test | `/product-review` |
 | `ait-security-rai` | Secrets, SAST, dependency/SCA, and Responsible-AI validation | Test | `/product-security` |
 | `ait-devops` | Release, deployment, rollback planning (after sign-off) | Deploy | `/product-deploy` |
@@ -117,6 +119,7 @@ The opt-in **`ait-contract-mode`** skill lets the team deliver under your own re
 | `/product-specs` | `ait-tech-specs` | Product Owner, Architect |
 | `/product-implement` | `ait-implementation` | Backend / Frontend Dev |
 | `/product-qa` | `ait-qa-validation` | QA / Test |
+| `/product-parity` | `ait-design-parity` | Design Reviewer |
 | `/product-review` | `ait-review-critic` | Code Reviewer / Critic |
 | `/product-security` | `ait-security` | Security / RAI |
 | `/product-deploy` | `ait-deploy` | DevOps |
@@ -165,6 +168,14 @@ copilot -p "Use the ait-wireframe-to-frontend skill to reproduce ./design/dashbo
 /product-showcase   reproduce ./design/dashboard.png  → faithful reproduction of a visual design
 ```
 
+## Proving the product matches the prototype
+
+Once a prototype is approved it is the UI spec. `/product-parity` (skill `ait-design-parity`, agent `ait-design-reviewer`) proves the built product matches its look and feel and behaviour: every page paired, every UI control clicked on both sides and its outcome compared (rows of data sampled per list, destructive controls checked by hand), the structure, UI copy and computed styles compared, contrast audited per theme, for every persona, in light and dark. Content is not the test: the product's real data wins over the prototype's mock data. Each difference ends as an accepted departure, honest run data or a defect, and the gate `design-parity` passes only when nothing is open. In fix mode the reviewer writes the lane briefs and the orchestrator runs parallel frontend and backend lanes until it does. The engine is one config-driven script that knows nothing about your product.
+
+```bash
+copilot -p "Use the ait-design-parity skill: does the app at http://localhost:5173 match the approved prototype in ./specs/ui/prototype/index.html? Review only."
+```
+
 ## Using the team
 
 The same `ait-*` skills and agents power all three surfaces — only the invocation gesture differs.
@@ -206,6 +217,7 @@ skill and persona. Input comes from the text after the command, the current sele
 /product-specs                                  → PRD + API contracts + acceptance criteria
 /product-implement                              → build the next ready task
 /product-qa    ·    /product-review    ·    /product-security
+/product-parity                                 → built UI vs the approved prototype (look and feel)
 /product-deploy                                 → release (after human sign-off)
 ```
 
@@ -260,8 +272,8 @@ are never moved. Full rules: [`ait-artifact-layout`](plugins/ai-team-sdlc/skills
 | Path | What |
 |---|---|
 | `plugins/ai-team-sdlc/plugin.json` | Plugin manifest |
-| `plugins/ai-team-sdlc/skills/` | 21 skills, incl. `ait-conventions` (the contract) and `ait-init` (setup) |
-| `plugins/ai-team-sdlc/agents/` | 11 specialist agent personas |
+| `plugins/ai-team-sdlc/skills/` | 22 skills, incl. `ait-conventions` (the contract) and `ait-init` (setup) |
+| `plugins/ai-team-sdlc/agents/` | 12 specialist agent personas |
 | `plugins/ai-team-sdlc/prompts/` | `/product-*` slash commands (VS Code convenience) |
 | `.github/plugin/marketplace.json` | Marketplace registration |
 | `.github/workflows/deploy-pages.yml` | Publishes the executive demo to GitHub Pages |
