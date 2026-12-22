@@ -63,7 +63,7 @@ shared contract, so no repo-level instructions file is required.
 | 1. Initialize or resume | Orchestrator reads a spec/idea or existing `.copilot-tracking\<run-id>\`. | Tracking store created or resumed. |
 | 2. Plan | Ideation, prototyping (UI work), PRD, and tech specs shape the work. | Design direction, verified clickable prototype, PRD, specs, acceptance criteria, decisions. |
 | 3. Decompose | Orchestrator breaks work into atomic tasks with owners, deps, gates, and status. | The committed feature `tasks.md` imported into `state.json`; `plan.md`. |
-| 4. Build/Test loop | Ready tasks are dispatched to implementation, QA, review, and security specialists. | Code changes, inbox handoffs, gate evidence. |
+| 4. Build/Test loop | Ready tasks are dispatched to implementation, QA, design parity (UI work whose approved prototype is the UI spec), review, and security specialists. | Code changes, inbox handoffs, gate evidence, the design-parity proof. |
 | 5. Human sign-off | Product Owner, Security Team, and Tech Lead approve or request changes. | Approval to deploy, or follow-up tasks. |
 | 6. Deploy | DevOps performs release work and rollback planning after approval. | Deployment result and rollback notes. |
 | 7. DONE | Orchestrator marks the run done only when every in-scope task passes required gates. | Concise `DONE` summary and tracking path. |
@@ -109,8 +109,7 @@ is reported as skipped, not invented.
 
 When an approved prototype is the UI spec, the UI's test task also carries **`design-parity`**
 (`ait-design-parity`, agent `ait-design-reviewer`): the built UI must match the prototype's **look and
-feel and behaviour**, not its content. Every prototype page is paired with its implementation, every
-clickable's outcome compared on both sides, the structure, UI copy and computed styles compared, and
+feel and behaviour**, not its content. Every prototype page is paired with its implementation, every UI control clicked on both sides and its outcome compared (rows of data sampled per list, skipped controls checked by hand), the structure, UI copy and computed styles compared, and
 contrast audited per theme, for every persona. The product's real data wins over the prototype's mock
 data: text in rows, lists and cards, numbers and dates are never a defect. Each remaining difference is
 an accepted departure, run data or a defect. The gate passes only when the engine's verdict is PASS:

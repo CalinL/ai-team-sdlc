@@ -176,6 +176,9 @@ Sources consulted: the *Governed AI‑SDLC Plan* (githubabcs/gh‑abcs‑admin),
 
 ### Primitive conventions (confirmed)
 
+Locations as a host repository would hold them; this repository ships them as a plugin under
+`plugins/ai-team-sdlc/` (`agents/`, `skills/`, `prompts/`, `plugin.json`) and uses no instructions file.
+
 | Primitive | Location | Key frontmatter | Portable? |
 |---|---|---|---|
 | Agent | `.github/agents/<name>.agent.md` | `name`, `description`, `model`, `tools[]`, `agents:[]`, `handoffs:[]` | VS Code + CLI (via plugin) |
@@ -419,10 +422,11 @@ and results are committed where the `ait-artifact-layout` skill puts them.
 **Resume =** read `state.json` (canonical), skip `done`, re‑run any `in_progress`, continue at the
 first ready task — no finished work redone.
 
-### Proposed file tree
+### File tree (as shipped)
 
 ```
-.github/
+plugins/ai-team-sdlc/
+  plugin.json
   prompts/
     product-idea.prompt.md        product-design.prompt.md
     product-prototype.prompt.md   product-showcase.prompt.md
@@ -452,17 +456,17 @@ first ready task — no finished work redone.
     ait-frontend-dev.agent.md         ait-devops.agent.md
     ait-qa-test.agent.md              ait-design-reviewer.agent.md
     ait-code-reviewer.agent.md        ait-security-rai.agent.md
-  instructions/
-    ai-sdlc.instructions.md
+.github/plugin/marketplace.json   # marketplace registration
 AGENTS.md
 docs/
-  ai-sdlc-usage.md
-.copilot-tracking/                # runtime state (add to .gitignore)
+  ai-sdlc-usage.md  ai-sdlc-design.md  changes/
+tests/
+.copilot-tracking/                # runtime state in a host repo (git-ignored)
 ```
 
-**Roster:** 12 commands · 22 skills (19 namespaced core + 3 unprefixed vendored) · 12 agents · 1 instructions · `AGENTS.md` · usage doc, organized into 5 phases (Plan · Build · Test · Sign-off · Deploy) + Orchestrator.
+**Roster:** 12 commands · 22 skills (19 namespaced core + 3 unprefixed vendored) · 12 agents · `AGENTS.md` · usage doc, organized into 5 phases (Plan · Build · Test · Sign-off · Deploy) + Orchestrator.
 
 ---
 
 *Phases 1–2 (research + design) are captured above. Phase 4 (scaffold) is **built** — the file
-tree above exists under `.github/` with `AGENTS.md` and `docs/ai-sdlc-usage.md`.*
+tree above exists under `plugins/ai-team-sdlc/` with `AGENTS.md` and `docs/ai-sdlc-usage.md`.*

@@ -38,7 +38,8 @@ or download its [self-contained HTML guide](docs/accelerator/index.html) for off
 ## The lifecycle
 
 ```
-ideate → prototype (UI only) → PRD → spec → implement → test (QA + critic + security)
+ideate → prototype (UI only) → PRD → spec → implement
+       → test (QA + design parity with the approved prototype + critic + security)
        → human sign-off → deploy
 ```
 
@@ -169,7 +170,7 @@ copilot -p "Use the ait-wireframe-to-frontend skill to reproduce ./design/dashbo
 
 ## Proving the product matches the prototype
 
-Once a prototype is approved it is the UI spec. `/product-parity` (skill `ait-design-parity`, agent `ait-design-reviewer`) proves the built product matches its look and feel and behaviour: every page paired, every clickable clicked on both sides and its outcome compared, the structure, UI copy and computed styles compared, contrast audited per theme, for every persona, in light and dark. Content is not the test: the product's real data wins over the prototype's mock data. Each difference ends as an accepted departure, honest run data or a defect, and the gate `design-parity` passes only when nothing is open. In fix mode the reviewer writes the lane briefs and the orchestrator runs parallel frontend and backend lanes until it does. The engine is one config-driven script that knows nothing about your product.
+Once a prototype is approved it is the UI spec. `/product-parity` (skill `ait-design-parity`, agent `ait-design-reviewer`) proves the built product matches its look and feel and behaviour: every page paired, every UI control clicked on both sides and its outcome compared (rows of data sampled per list, destructive controls checked by hand), the structure, UI copy and computed styles compared, contrast audited per theme, for every persona, in light and dark. Content is not the test: the product's real data wins over the prototype's mock data. Each difference ends as an accepted departure, honest run data or a defect, and the gate `design-parity` passes only when nothing is open. In fix mode the reviewer writes the lane briefs and the orchestrator runs parallel frontend and backend lanes until it does. The engine is one config-driven script that knows nothing about your product.
 
 ```bash
 copilot -p "Use the ait-design-parity skill: does the app at http://localhost:5173 match the approved prototype in ./specs/ui/prototype/index.html? Review only."

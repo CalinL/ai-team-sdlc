@@ -74,7 +74,7 @@ dependencies. A missing package stops the engine with that command.
 | `init` | A starter config (`parity.yml`, or JSON for a `.json` name); never overwrites |
 | `capture` | Full-page screenshots of both sides and a padded side-by-side (`sbs-*.png`); the control inventory of the scope **and any open overlay rendered outside it** (a portal), paired by test id, then accessible name (with aliases), then similarity (a relabelled control reads as **renamed**); missing, extra and disabled-state differences; a text diff (`text-*.diff`); console errors the prototype doesn't have; load or sign-in failures |
 | `audit` | Contrast of every text run against its composited background, per theme; failures the prototype doesn't have (matched occurrence by occurrence) |
-| `clicks` | Every prototype control clicked, never forced, on both sides in a fresh page; outcomes compared: a navigation by its route (per routing mode, through the page and route equivalences), anything else by overlay opened or closed, expanded state, status message, content change, popup or download, and the control's own state. No effect on either side is **unverified**, not a match |
+| `clicks` | Every UI control in the inventory clicked, never forced, on both sides in a fresh page (inside lists of data, the first `data_clicks` rows per list; `skip_clicks` controls are paired and checked by hand; text fields are compared by kind, not typed into); outcomes compared: a navigation by its route (per routing mode, through the page and route equivalences), anything else by overlay opened or closed, expanded state, status message, content change, popup or download, and the control's own state. No effect on either side is **unverified**, not a match |
 | `report` | `proof.md` from **every configured** cell (persona × page × theme × viewport): a partial selection, a capped click-through, missing, incomplete or stale evidence, evidence from another engine, prototype, commit or a dirty tree, a product change since the evidence's commit, any load failure, an invalid register entry and every unclassified difference are open; every classified difference is listed with its id, reason and record |
 | `review` | The visual-review template for the current evidence: one entry per cell with its side-by-side, to fill in |
 | `all`, `sweep` | Every stage for the selection, then the report; every persona in parallel processes |
@@ -156,8 +156,8 @@ visual difference under `findings` (each stays open until fixed or registered), 
 and run `report --visual-review <review.yml> --proof delivery/results/design-parity-proof.md` (or
 `paths.results`; see `ait-artifact-layout`). Put the proof, the review, the register and the config
 (without secrets or auth state) beside it, so a sceptic can rerun the classification; screenshots and
-per-cell evidence stay out of git. In an orchestrated run the orchestrator commits them; standalone,
-commit them as `ait-conventions` says.
+per-cell evidence stay out of git. You never commit: in an orchestrated run the orchestrator commits
+them; standalone, list them for the calling session or the human to commit.
 
 ### Phase 6: Independent review
 For an important release or an executive demo, have the evidence reviewed by independent critics

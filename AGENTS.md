@@ -5,9 +5,9 @@ This repository contains a **reusable, spec‑agnostic agentic SDLC system**: a 
 work into verifiable tasks, dispatching each to the right specialist **AI agent**, enforcing
 **quality gates**, keeping a **resumable** record of progress, and reporting `DONE`.
 
-It is **portable**: the reusable logic lives in **Skills** (`.github/skills/*/SKILL.md`) and
+It is **portable**: the reusable logic lives in **Skills** (`plugins/ai-team-sdlc/skills/*/SKILL.md`) and
 this `AGENTS.md`, which are read by **both** VS Code Copilot and the Copilot CLI. The
-`.github/agents/*.agent.md` personas and `.github/prompts/*.prompt.md` commands are the VS
+`plugins/ai-team-sdlc/agents/*.agent.md` personas and `plugins/ai-team-sdlc/prompts/*.prompt.md` commands are the VS
 Code entry points; in the CLI you invoke the same skills directly (see **Running** below).
 
 > Point it at *any* specs later and say "implement all this." It resumes from where it left
@@ -55,7 +55,7 @@ the stage skills own the flows, decisions, and gates (`design-review`, `prototyp
 
 `ait-prototype-testing` tests the *prototype we designed* (feeds `prototype-review`); `ait-qa-validation`
 tests the *product built from spec* (feeds `acceptance`) — they are deliberately separate. `ait-design-parity` (agent `ait-design-reviewer`) closes the loop between them: once the prototype is approved, it proves the built product matches it, page by page and click by click (gate `design-parity`). Vendored
-skills keep their upstream `LICENSE.txt`; see `.github/skills/NOTICE.md` for attribution.
+skills keep their upstream `LICENSE.txt`; see `plugins/ai-team-sdlc/skills/NOTICE.md` for attribution.
 
 
 ---
